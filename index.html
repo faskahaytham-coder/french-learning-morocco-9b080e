@@ -1,0 +1,2480 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FrançaisFacile Maroc | Cours & Examens du Primaire au Collège</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Academic Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Print Styling for Exams */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #exam-modal-content, #exam-modal-content * {
+                visibility: visible;
+            }
+            #exam-modal-content {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-royal-600 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+
+                <!-- Brand Logo -->
+                <div class="flex items-center justify-between">
+                    <a href="#" onclick="switchTab('accueil')" class="flex items-center gap-3 group">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-royal-700 to-royal-900 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-graduation-cap text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-display font-extrabold text-xl text-royal-900 tracking-tight">FrançaisFacile</span>
+                                <span class="px-2 py-0.5 text-xs font-bold bg-emerald-100 text-emerald-700 rounded-full border border-emerald-200">Maroc</span>
+                            </div>
+                            <p class="text-xs text-slate-500 font-medium">Du Primaire (1AEP) au Collège (3AC)</p>
+                        </div>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="relative flex-1 max-w-md mx-0 md:mx-6">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                        <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="Rechercher une leçon (ex: passé composé, COD, conte...)"
+                            class="w-full pl-10 pr-9 py-2.5 bg-slate-100 border border-transparent focus:border-royal-500 focus:bg-white rounded-xl text-sm transition outline-none">
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </button>
+                    </div>
+                    <!-- Live Search Dropdown -->
+                    <div id="search-results-dropdown" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 max-h-96 overflow-y-auto z-50 p-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Tabs -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
+                    <button onclick="switchTab('accueil')" id="nav-accueil" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 bg-white text-royal-800 shadow-sm">
+                        <i class="fa-solid fa-house"></i> Accueil
+                    </button>
+                    <button onclick="switchTab('niveaux')" id="nav-niveaux" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-royal-800">
+                        <i class="fa-solid fa-book-open"></i> Niveaux & Leçons
+                    </button>
+                    <button onclick="switchTab('examens')" id="nav-examens" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-royal-800">
+                        <i class="fa-solid fa-file-signature"></i> Examens & Contrôles
+                    </button>
+                    <button onclick="switchTab('quiz')" id="nav-quiz" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2 text-slate-600 hover:text-royal-800">
+                        <i class="fa-solid fa-bolt text-amber-500"></i> Quiz /20
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <nav id="mobile-nav" class="hidden md:hidden pb-3 pt-1 flex flex-col gap-1.5 border-t border-slate-100">
+                <button onclick="switchTab('accueil'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold bg-royal-50 text-royal-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-house w-5"></i> Accueil
+                </button>
+                <button onclick="switchTab('niveaux'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2.5">
+                    <i class="fa-solid fa-book-open w-5"></i> Niveaux & Leçons
+                </button>
+                <button onclick="switchTab('examens'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2.5">
+                    <i class="fa-solid fa-file-signature w-5"></i> Examens & Contrôles
+                </button>
+                <button onclick="switchTab('quiz'); toggleMobileMenu()" class="mobile-nav-btn w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold text-slate-600 hover:bg-slate-50 flex items-center gap-2.5">
+                    <i class="fa-solid fa-bolt text-amber-500 w-5"></i> Quiz Rapide (/20)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 min-h-[calc(100vh-140px)]">
+
+        <!-- ==================== TAB 1: ACCUEIL ==================== -->
+        <section id="tab-accueil" class="tab-section space-y-10">
+            <!-- Hero Banner -->
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-royal-900 via-royal-800 to-indigo-900 text-white p-8 md:p-12 shadow-xl">
+                <div class="relative z-10 max-w-3xl space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs font-bold tracking-wide uppercase text-amber-300">
+                        <i class="fa-solid fa-star"></i> Conforme au Programme Marocain (MEN)
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight">
+                        Maîtrise le Français pas à pas, de la <span class="text-amber-400">1ère Primaire</span> à la <span class="text-emerald-400">3ème Collège</span> !
+                    </h1>
+                    <p class="text-royal-100 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Toutes les leçons expliquées simplement (Grammaire, Conjugaison, Orthographe, Production écrite), des contrôles continus et les examens normalisés (6AEP & 3AC) avec corrigés détaillés.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="switchTab('niveaux')" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-rocket"></i> Explorer les Cours
+                        </button>
+                        <button onclick="switchTab('examens')" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-sm sm:text-base transition flex items-center gap-2">
+                            <i class="fa-solid fa-file-pen"></i> Examens Normalisés
+                        </button>
+                        <button onclick="switchTab('quiz')" class="px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-white font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-trophy"></i> Tester mon niveau
+                        </button>
+                    </div>
+                </div>
+                <!-- Decorative background shapes -->
+                <div class="hidden lg:flex absolute right-10 top-1/2 -translate-y-1/2 flex-col gap-4 opacity-90">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl w-64 transform rotate-3">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-amber-400 text-slate-900 flex items-center justify-center font-bold">6AEP</span>
+                            <span class="font-bold text-sm">Examen Provincial</span>
+                        </div>
+                        <p class="text-xs text-royal-100">Compréhension, Langue & Production écrite avec barème officiel.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 p-5 rounded-2xl w-64 transform -rotate-2">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-400 text-slate-900 flex items-center justify-center font-bold">3AC</span>
+                            <span class="font-bold text-sm">Examen Régional</span>
+                        </div>
+                        <p class="text-xs text-royal-100">La nouvelle policière, la correspondance, subordonnées & figures de style.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Progress Summary Bar -->
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900">Ta Progression Globale</h2>
+                        <p class="text-sm text-slate-500">Termine les leçons et valide les mini-exercices pour faire avancer ta barre !</p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2 space-y-2">
+                    <div class="flex justify-between text-sm font-bold">
+                        <span class="text-royal-800" id="global-progress-text">0 / 0 leçons terminées</span>
+                        <span class="text-emerald-600" id="global-progress-percent">0%</span>
+                    </div>
+                    <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="global-progress-bar" class="h-full bg-gradient-to-r from-royal-600 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Level Selector Grid on Home -->
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Choisis ton Niveau Scolaire</h2>
+                        <p class="text-sm text-slate-500">Accède directement au programme complet de ta classe</p>
+                    </div>
+                </div>
+
+                <!-- Cycle Primaire Cards -->
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-shapes mr-1"></i> Cycle Primaire (1AEP - 6AEP)
+                        </span>
+                    </div>
+                    <div id="home-primaire-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Cycle Collégial Cards -->
+                <div class="pt-4">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-3 py-1 rounded-xl bg-royal-100 text-royal-800 font-extrabold text-xs uppercase tracking-wider">
+                            <i class="fa-solid fa-graduation-cap mr-1"></i> Cycle Collégial (1AC - 3AC)
+                        </span>
+                    </div>
+                    <div id="home-college-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: NIVEAUX & LEÇONS ==================== -->
+        <section id="tab-niveaux" class="tab-section hidden space-y-6">
+            <!-- Cycle & Level Filter Pills -->
+            <div class="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Programme & Leçons Détaillées</h2>
+                        <p class="text-sm text-slate-500">Sélectionne une année scolaire puis clique sur une leçon pour l'étudier.</p>
+                    </div>
+                    <!-- Cycle Quick Toggle -->
+                    <div class="flex gap-2 bg-slate-100 p-1 rounded-xl">
+                        <button onclick="filterCycleLevels('ALL')" id="cycle-btn-ALL" class="cycle-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-royal-800 shadow-sm">Tous (9)</button>
+                        <button onclick="filterCycleLevels('PRIMAIRE')" id="cycle-btn-PRIMAIRE" class="cycle-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Primaire (1-6)</button>
+                        <button onclick="filterCycleLevels('COLLEGE')" id="cycle-btn-COLLEGE" class="cycle-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">Collège (1-3)</button>
+                    </div>
+                </div>
+
+                <!-- Level Pills Container -->
+                <div id="level-pills-container" class="flex flex-wrap gap-2">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- Active Level Header & Progress -->
+            <div id="active-level-banner" class="rounded-3xl p-6 bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <!-- Rendered by JS -->
+            </div>
+
+            <!-- Category Filter Tabs for Lessons -->
+            <div class="flex flex-wrap items-center gap-2">
+                <button onclick="filterLessonCategory('ALL')" id="cat-btn-ALL" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-royal-800 text-white shadow-sm transition">
+                    Toutes les matières
+                </button>
+                <button onclick="filterLessonCategory('Grammaire')" id="cat-btn-Grammaire" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-spell-check text-blue-500 mr-1"></i> Grammaire
+                </button>
+                <button onclick="filterLessonCategory('Conjugaison')" id="cat-btn-Conjugaison" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-clock text-emerald-500 mr-1"></i> Conjugaison
+                </button>
+                <button onclick="filterLessonCategory('Orthographe')" id="cat-btn-Orthographe" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-pen-nib text-purple-500 mr-1"></i> Orthographe
+                </button>
+                <button onclick="filterLessonCategory('Vocabulaire & Écrit')" id="cat-btn-Vocabulaire & Écrit" class="cat-filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+                    <i class="fa-solid fa-feather-pointed text-amber-500 mr-1"></i> Vocabulaire & Production Écrite
+                </button>
+            </div>
+
+            <!-- Lessons Grid -->
+            <div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: EXAMENS & CONTRÔLES ==================== -->
+        <section id="tab-examens" class="tab-section hidden space-y-6">
+            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-display text-2xl font-extrabold text-slate-900">Examens Normalisés & Contrôles Continus</h2>
+                        <p class="text-sm text-slate-500">Entraîne-toi avec des sujets complets (Texte + Compréhension + Langue + Production écrite) et consulte le corrigé avec barème.</p>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex flex-wrap gap-3 pt-2 border-t border-slate-100">
+                    <select id="exam-level-filter" onchange="renderExamsList()" class="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-700 outline-none focus:border-royal-500">
+                        <option value="ALL">Tous les niveaux (Primaire & Collège)</option>
+                        <option value="PRIMAIRE">Cycle Primaire (3AEP - 6AEP)</option>
+                        <option value="6AEP">Spécial 6ème Primaire (Examen Provincial)</option>
+                        <option value="COLLEGE">Cycle Collégial (1AC - 3AC)</option>
+                        <option value="3AC">Spécial 3ème Collège (Examen Régional)</option>
+                    </select>
+
+                    <select id="exam-type-filter" onchange="renderExamsList()" class="px-4 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-sm font-bold text-slate-700 outline-none focus:border-royal-500">
+                        <option value="ALL">Tous les types d'épreuves</option>
+                        <option value="Contrôle Continu">Contrôle Continu (CC)</option>
+                        <option value="Examen Normalisé">Examen Normalisé (Provincial / Régional)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Exams Cards Grid -->
+            <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
+        <!-- ==================== TAB 4: QUIZ RAPIDE (/20) ==================== -->
+        <section id="tab-quiz" class="tab-section hidden max-w-3xl mx-auto">
+            <!-- Quiz Setup Card -->
+            <div id="quiz-setup-card" class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm text-center space-y-6">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto">
+                    <i class="fa-solid fa-stopwatch"></i>
+                </div>
+                <div class="space-y-2">
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Évaluation Rapide Notée sur 20</h2>
+                    <p class="text-slate-500 max-w-lg mx-auto text-sm sm:text-base">
+                        Réponds à 10 questions aléatoires de grammaire, conjugaison et orthographe. Chaque bonne réponse vaut <span class="font-bold text-royal-700">2 points</span> pour obtenir ta note finale sur <span class="font-bold text-emerald-600">20</span> !
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto pt-2">
+                    <button onclick="startQuiz('PRIMAIRE')" class="p-5 rounded-2xl border-2 border-amber-200 bg-amber-50/50 hover:bg-amber-100/70 hover:border-amber-400 transition text-left group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 font-extrabold text-xs">1AEP - 6AEP</span>
+                            <i class="fa-solid fa-arrow-right text-amber-600 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-lg text-slate-900">Niveau Primaire</h3>
+                        <p class="text-xs text-slate-600 mt-1">Articles, présent, futur, passé composé, homophones, accords...</p>
+                    </button>
+
+                    <button onclick="startQuiz('COLLEGE')" class="p-5 rounded-2xl border-2 border-royal-200 bg-royal-50/50 hover:bg-royal-100/70 hover:border-royal-500 transition text-left group">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-royal-700 text-white font-extrabold text-xs">1AC - 3AC</span>
+                            <i class="fa-solid fa-arrow-right text-royal-700 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                        <h3 class="font-display font-extrabold text-lg text-slate-900">Niveau Collège</h3>
+                        <p class="text-xs text-slate-600 mt-1">Passé simple, subjonctif, voix passive, subordonnées, figures de style...</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Quiz Arena -->
+            <div id="quiz-active-card" class="hidden bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <!-- Progress & Score Header -->
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <div>
+                        <span id="quiz-level-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-royal-100 text-royal-800">Cycle Collège</span>
+                        <p class="text-xs text-slate-500 mt-1 font-semibold">Question <span id="quiz-q-num">1</span> sur 10</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-xs text-slate-400 uppercase font-bold">Note actuelle</span>
+                        <p class="font-display text-2xl font-extrabold text-emerald-600"><span id="quiz-current-score">0</span> / 20</p>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-royal-600 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="space-y-4">
+                    <span id="quiz-q-category" class="inline-block text-xs font-bold text-amber-600 uppercase tracking-wider">Grammaire</span>
+                    <h3 id="quiz-q-text" class="font-display text-xl font-bold text-slate-900 leading-snug">
+                        <!-- Question injected here -->
+                    </h3>
+
+                    <!-- Options List -->
+                    <div id="quiz-options-container" class="space-y-3 pt-2">
+                        <!-- Options injected here -->
+                    </div>
+                </div>
+
+                <!-- Instant Explanation Feedback -->
+                <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 border text-sm space-y-1">
+                    <p id="quiz-feedback-title" class="font-extrabold"></p>
+                    <p id="quiz-feedback-explanation" class="text-slate-700"></p>
+                </div>
+
+                <!-- Next Button -->
+                <div class="flex justify-end pt-2">
+                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-6 py-3 rounded-xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-sm transition flex items-center gap-2">
+                        Question suivante <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Final Result Card -->
+            <div id="quiz-result-card" class="hidden bg-white rounded-3xl p-8 border border-slate-200 shadow-sm text-center space-y-6">
+                <div id="quiz-result-icon" class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mx-auto">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-sm font-bold uppercase tracking-wider text-slate-400">Résultat de ton évaluation</p>
+                    <h2 class="font-display text-4xl sm:text-5xl font-extrabold text-royal-900">
+                        <span id="quiz-final-score">16</span> <span class="text-2xl text-slate-400">/ 20</span>
+                    </h2>
+                    <p id="quiz-mention-badge" class="inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-800">
+                        Mention Très Bien !
+                    </p>
+                </div>
+                <p id="quiz-result-message" class="text-slate-600 max-w-md mx-auto text-sm">
+                    Félicitations ! Tu maîtrises très bien les notions essentielles de ce cycle.
+                </p>
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="resetQuizToSetup()" class="px-6 py-3 rounded-xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-sm transition">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i> Refaire un Quiz
+                    </button>
+                    <button onclick="switchTab('niveaux')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                        Réviser les leçons
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== LESSON VIEWER MODAL ==================== -->
+    <div id="lesson-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-gradient-to-r from-royal-800 to-royal-900 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <span id="modal-lesson-level" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-900 font-extrabold text-xs">6AEP</span>
+                    <span id="modal-lesson-cat" class="text-xs font-semibold text-royal-200 uppercase tracking-wider">Grammaire</span>
+                </div>
+                <button onclick="closeLessonModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div id="modal-lesson-body" class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <button id="modal-complete-btn" onclick="toggleLessonCompletedFromModal()" class="px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2">
+                    <!-- Dynamic state -->
+                </button>
+                <button onclick="closeLessonModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                    Fermer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== EXAM VIEWER MODAL ==================== -->
+    <div id="exam-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div id="exam-modal-content" class="bg-white rounded-3xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <!-- Exam Header -->
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0 no-print">
+                <div class="flex items-center gap-3">
+                    <span id="modal-exam-badge" class="px-3 py-1 rounded-lg bg-emerald-500 text-white font-extrabold text-xs">Examen Normalisé</span>
+                    <h3 id="modal-exam-header-title" class="font-display font-bold text-sm sm:text-base truncate max-w-md">Sujet d'examen</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold flex items-center gap-1.5 transition" title="Imprimer l'épreuve">
+                        <i class="fa-solid fa-print"></i> <span class="hidden sm:inline">Imprimer</span>
+                    </button>
+                    <button onclick="closeExamModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Scrollable Content -->
+            <div id="modal-exam-body" class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Exam Footer with Toggle Correction Button -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0 no-print">
+                <button id="toggle-correction-btn" onclick="toggleExamCorrection()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2">
+                    <i class="fa-solid fa-eye"></i> Afficher le Corrigé Complet
+                </button>
+                <button onclick="closeExamModal()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                    Fermer l'épreuve
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div class="flex items-center gap-2 font-bold text-slate-700">
+                <i class="fa-solid fa-graduation-cap text-royal-700"></i>
+                <span>FrançaisFacile Maroc</span>
+            </div>
+            <p class="text-center">Plateforme éducative conforme au curriculum marocain (1ère AEP à la 3ème AC).</p>
+            <button onclick="resetAllProgress()" class="text-xs text-slate-400 hover:text-red-500 underline transition">
+                Réinitialiser ma progression
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT APPLICATION DATA & LOGIC ==================== -->
+    <script>
+        // ==========================================
+        // 1. CURRICULUM DATA (LEVELS & LESSONS)
+        // ==========================================
+        const LEVELS = [
+            // --- PRIMAIRE ---
+            {
+                id: '1AEP',
+                cycle: 'PRIMAIRE',
+                shortName: '1ère Primaire',
+                code: '1AEP',
+                subtitle: 'Premiers pas en français',
+                description: 'Découverte de l’alphabet, les salutations, les couleurs, les nombres de 1 à 20 et les mots usuels.',
+                icon: 'fa-abc',
+                color: 'amber'
+            },
+            {
+                id: '2AEP',
+                cycle: 'PRIMAIRE',
+                shortName: '2ème Primaire',
+                code: '2AEP',
+                subtitle: 'Construction des bases',
+                description: 'Les articles définis et indéfinis, se présenter, présenter sa famille et les jours de la semaine.',
+                icon: 'fa-child-reaching',
+                color: 'amber'
+            },
+            {
+                id: '3AEP',
+                cycle: 'PRIMAIRE',
+                shortName: '3ème Primaire',
+                code: '3AEP',
+                subtitle: 'La phrase et le présent',
+                description: 'La phrase simple, le nom et le déterminant, le présent des verbes usuels (être, avoir, aller).',
+                icon: 'fa-pencil',
+                color: 'amber'
+            },
+            {
+                id: '4AEP',
+                cycle: 'PRIMAIRE',
+                shortName: '4ème Primaire',
+                code: '4AEP',
+                subtitle: 'Accords et temps simples',
+                description: 'Le groupe nominal, les verbes du 1er groupe au présent et futur, l’accord sujet-verbe, homophones (a/à, et/est).',
+                icon: 'fa-book',
+                color: 'amber'
+            },
+            {
+                id: '5AEP',
+                cycle: 'PRIMAIRE',
+                shortName: '5ème Primaire',
+                code: '5AEP',
+                subtitle: 'Temps du passé et fonctions',
+                description: 'Les types de phrases, le passé composé, l’imparfait, les compléments (COD/COI) et l’accord de l’adjectif.',
+                icon: 'fa-compass',
+                color: 'amber'
+            },
+            {
+                id: '6AEP',
+                cycle: 'PRIMAIRE',
+                shortName: '6ème Primaire',
+                code: '6AEP',
+                subtitle: 'Préparation Examen Provincial',
+                description: 'La voix active/passive, le discours direct/indirect, le conditionnel présent, l’impératif et la production écrite.',
+                icon: 'fa-award',
+                color: 'emerald',
+                badge: 'Examen Provincial'
+            },
+            // --- COLLÈGE ---
+            {
+                id: '1AC',
+                cycle: 'COLLEGE',
+                shortName: '1ère Année Collège',
+                code: '1AC',
+                subtitle: 'Le conte et le récit',
+                description: 'La structure narrative du conte, les temps du récit (imparfait / passé simple), les substituts et l’expansion du nom.',
+                icon: 'fa-wand-magic-sparkles',
+                color: 'royal'
+            },
+            {
+                id: '2AC',
+                cycle: 'COLLEGE',
+                shortName: '2ème Année Collège',
+                code: '2AC',
+                subtitle: 'Le théâtre et la presse',
+                description: 'La scène d’exposition, le dialogue théâtral, les didascalies, le fait divers, le subjonctif présent, cause et conséquence.',
+                icon: 'fa-masks-theater',
+                color: 'royal'
+            },
+            {
+                id: '3AC',
+                cycle: 'COLLEGE',
+                shortName: '3ème Année Collège',
+                code: '3AC',
+                subtitle: 'Préparation Examen Régional',
+                description: 'La nouvelle policière et réaliste, la correspondance, les subordonnées, les figures de style, condition et opposition.',
+                icon: 'fa-graduation-cap',
+                color: 'emerald',
+                badge: 'Examen Régional'
+            }
+        ];
+
+        const LESSONS = [
+            // ================= 1AEP =================
+            {
+                id: '1aep-1',
+                level: '1AEP',
+                category: 'Vocabulaire & Écrit',
+                title: 'L’alphabet français et les salutations',
+                objective: 'Reconnaître les 26 lettres de l’alphabet (voyelles et consonnes) et savoir saluer poliment.',
+                rule: `
+                    <p>L'alphabet français compte <strong>26 lettres</strong> :</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li><strong>6 voyelles :</strong> A, E, I, O, U, Y</li>
+                        <li><strong>20 consonnes :</strong> B, C, D, F, G, H, J, K, L, M, N, P, Q, R, S, T, V, W, X, Z</li>
+                    </ul>
+                    <div class="mt-3 p-3 bg-amber-50 rounded-xl border border-amber-200">
+                        <strong>Pour saluer :</strong> Le matin on dit <em>« Bonjour ! »</em>, le soir <em>« Bonsoir ! »</em>, et quand on part <em>« Au revoir ! »</em>.
+                    </div>
+                `,
+                examples: [
+                    'Bonjour Madame ! Comment ça va ?',
+                    'Je m’appelle Sami. Au revoir !'
+                ],
+                exercise: {
+                    question: 'Quelle lettre est une voyelle dans le mot « MAROC » ?',
+                    options: ['M et R', 'A et O', 'C et R'],
+                    correctIndex: 1,
+                    explanation: 'Les voyelles sont A, E, I, O, U, Y. Dans MAROC, A et O sont des voyelles.'
+                }
+            },
+            {
+                id: '1aep-2',
+                level: '1AEP',
+                category: 'Vocabulaire & Écrit',
+                title: 'Les couleurs et les nombres de 1 à 10',
+                objective: 'Nommer les principales couleurs et compter les objets de 1 à 10.',
+                rule: `
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <strong>Les nombres :</strong><br>
+                            1 : un • 2 : deux • 3 : trois • 4 : quatre • 5 : cinq • 6 : six • 7 : sept • 8 : huit • 9 : neuf • 10 : dix.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl">
+                            <strong>Les couleurs :</strong><br>
+                            🔴 Rouge • 🟢 Vert • 🔵 Bleu • 🟡 Jaune • ⚫ Noir • ⚪ Blanc • 🟠 Orange.
+                        </div>
+                    </div>
+                `,
+                examples: [
+                    'Le drapeau du Maroc est rouge avec une étoile verte.',
+                    'J’ai trois stylos bleus dans mon cartable.'
+                ],
+                exercise: {
+                    question: 'De quelle couleur est l’étoile du drapeau marocain ?',
+                    options: ['Jaune', 'Verte', 'Bleue'],
+                    correctIndex: 1,
+                    explanation: 'Le drapeau marocain est rouge avec une étoile verte au centre.'
+                }
+            },
+
+            // ================= 2AEP =================
+            {
+                id: '2aep-1',
+                level: '2AEP',
+                category: 'Grammaire',
+                title: 'Les articles définis et indéfinis (le, la, un, une)',
+                objective: 'Distinguer le masculin et le féminin en utilisant le bon article devant un nom.',
+                rule: `
+                    <p>Devant un nom, on place un petit mot appelé <strong>article</strong> :</p>
+                    <table class="w-full text-left border-collapse mt-2 text-sm">
+                        <thead>
+                            <tr class="bg-royal-100 text-royal-900">
+                                <th class="p-2 rounded-tl-lg">Genre / Nombre</th>
+                                <th class="p-2">Articles indéfinis</th>
+                                <th class="p-2 rounded-tr-lg">Articles définis</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr><td class="p-2 font-bold">Masculin singulier</td><td class="p-2">un (un livre)</td><td class="p-2">le / l’ (le cahier)</td></tr>
+                            <tr><td class="p-2 font-bold">Féminin singulier</td><td class="p-2">une (une règle)</td><td class="p-2">la / l’ (la trousse)</td></tr>
+                            <tr><td class="p-2 font-bold">Pluriel</td><td class="p-2">des (des stylos)</td><td class="p-2">les (les élèves)</td></tr>
+                        </tbody>
+                    </table>
+                `,
+                examples: [
+                    'Un garçon → Le garçon',
+                    'Une école → L’école (devant une voyelle, le/la devient l’)'
+                ],
+                exercise: {
+                    question: 'Complète avec l’article défini qui convient : « ___ cartable de Youssef est lourd. »',
+                    options: ['La', 'Le', 'Les'],
+                    correctIndex: 1,
+                    explanation: 'On dit « un cartable » (masculin singulier), donc l’article défini est « Le ».'
+                }
+            },
+            {
+                id: '2aep-2',
+                level: '2AEP',
+                category: 'Vocabulaire & Écrit',
+                title: 'Se présenter et présenter sa famille',
+                objective: 'Savoir dire son nom, son âge, sa ville et nommer les membres de sa famille.',
+                rule: `
+                    <p><strong>Pour me présenter, j’utilise :</strong></p>
+                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                        <li><em>Je m’appelle...</em> (Prénom)</li>
+                        <li><em>J’ai ... ans.</em> (Âge)</li>
+                        <li><em>J’habite à ...</em> (Ville : Fès, Rabat, Casablanca, Tanger...)</li>
+                    </ul>
+                    <p class="mt-2"><strong>La famille :</strong> le père (papa), la mère (maman), le frère, la sœur, le grand-père, la grand-mère.</p>
+                `,
+                examples: [
+                    'Bonjour, je m’appelle Lina, j’ai sept ans et j’habite à Rabat.',
+                    'Voici mon frère Karim et ma petite sœur Salma.'
+                ],
+                exercise: {
+                    question: 'Quelle phrase est correcte pour dire son âge ?',
+                    options: ['Je suis sept ans.', 'J’ai sept ans.', 'J’habite sept ans.'],
+                    correctIndex: 1,
+                    explanation: 'En français, on utilise le verbe avoir pour dire son âge : « J’ai sept ans. »'
+                }
+            },
+
+            // ================= 3AEP =================
+            {
+                id: '3aep-1',
+                level: '3AEP',
+                category: 'Grammaire',
+                title: 'La phrase simple, le nom et le déterminant',
+                objective: 'Identifier une phrase correcte et reconnaître le groupe nominal (déterminant + nom).',
+                rule: `
+                    <p>Une <strong>phrase</strong> est une suite de mots qui a un sens. Elle commence toujours par une <strong>lettre majuscule</strong> et se termine par un <strong>point (. ! ?)</strong>.</p>
+                    <p class="mt-2">Le <strong>nom</strong> désigne une personne, un animal ou une chose. Il est souvent accompagné d'un <strong>déterminant</strong> (le, la, un, une, mon, ce...).</p>
+                `,
+                examples: [
+                    'La maîtresse explique la leçon. (Phrase correcte : majuscule + sens + point)',
+                    '« La maîtresse » = déterminant (La) + nom (maîtresse).'
+                ],
+                exercise: {
+                    question: 'Parmi ces propositions, laquelle est une phrase correcte ?',
+                    options: ['le chat dort sur le tapis', 'Le chat dort sur le tapis.', 'Chat dort tapis le sur.'],
+                    correctIndex: 1,
+                    explanation: 'Elle a un sens, commence par une majuscule (L) et finit par un point (.).'
+                }
+            },
+            {
+                id: '3aep-2',
+                level: '3AEP',
+                category: 'Conjugaison',
+                title: 'Le présent des verbes usuels : être, avoir et aller',
+                objective: 'Conjuguer correctement les verbes être, avoir et aller au présent de l’indicatif.',
+                rule: `
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-emerald-100 text-emerald-900">
+                                    <th class="p-2">Pronom</th>
+                                    <th class="p-2">ÊTRE</th>
+                                    <th class="p-2">AVOIR</th>
+                                    <th class="p-2">ALLER</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-2 font-bold">Je / J’</td><td class="p-2">je suis</td><td class="p-2">j’ai</td><td class="p-2">je vais</td></tr>
+                                <tr><td class="p-2 font-bold">Tu</td><td class="p-2">tu es</td><td class="p-2">tu as</td><td class="p-2">tu vas</td></tr>
+                                <tr><td class="p-2 font-bold">Il / Elle / On</td><td class="p-2">il est</td><td class="p-2">il a</td><td class="p-2">il va</td></tr>
+                                <tr><td class="p-2 font-bold">Nous</td><td class="p-2">nous sommes</td><td class="p-2">nous avons</td><td class="p-2">nous allons</td></tr>
+                                <tr><td class="p-2 font-bold">Vous</td><td class="p-2">vous êtes</td><td class="p-2">vous avez</td><td class="p-2">vous allez</td></tr>
+                                <tr><td class="p-2 font-bold">Ils / Elles</td><td class="p-2">ils sont</td><td class="p-2">ils ont</td><td class="p-2">ils vont</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `,
+                examples: [
+                    'Nous sommes contents d’aller à l’école.',
+                    'Les élèves ont de beaux livres et ils vont en classe.'
+                ],
+                exercise: {
+                    question: 'Complète au présent : « Mes amis _____ au stade chaque dimanche. » (aller)',
+                    options: ['allons', 'vont', 'ont'],
+                    correctIndex: 1,
+                    explanation: '« Mes amis » = Ils (3e personne du pluriel). Le verbe aller donne « ils vont ».'
+                }
+            },
+
+            // ================= 4AEP =================
+            {
+                id: '4aep-1',
+                level: '4AEP',
+                category: 'Grammaire',
+                title: 'Le Groupe Nominal (GN) et l’accord Sujet-Verbe',
+                objective: 'Repérer le sujet et le verbe dans une phrase et réaliser leur accord.',
+                rule: `
+                    <p>Le <strong>verbe s’accorde toujours en personne et en nombre avec son sujet</strong>.</p>
+                    <p class="mt-2">Pour trouver le sujet, on pose la question : <em>« Qui est-ce qui + verbe ? »</em></p>
+                    <p class="mt-2">Si le sujet est au pluriel, le verbe prend la marque du pluriel (souvent <strong>-ent</strong> avec ils/elles).</p>
+                `,
+                examples: [
+                    'L’oiseau chante sur la branche. (Sujet singulier → chante)',
+                    'Les oiseaux chantent sur la branche. (Sujet pluriel → chantent)'
+                ],
+                exercise: {
+                    question: 'Choisis la bonne terminaison : « Les touristes visit___ la médina de Fès. »',
+                    options: ['visite', 'visites', 'visitent'],
+                    correctIndex: 2,
+                    explanation: 'Le sujet « Les touristes » est au pluriel (ils), donc le verbe prend -ent : visitent.'
+                }
+            },
+            {
+                id: '4aep-2',
+                level: '4AEP',
+                category: 'Conjugaison',
+                title: 'Les verbes du 1er groupe au présent et au futur simple',
+                objective: 'Conjuguer les verbes en -er au présent et au futur simple de l’indicatif.',
+                rule: `
+                    <p>Les verbes du <strong>1er groupe</strong> se terminent par <strong>-er</strong> à l'infinitif (sauf <em>aller</em>).</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li><strong>Terminaisons du Présent :</strong> -e, -es, -e, -ons, -ez, -ent.</li>
+                        <li><strong>Terminaisons du Futur simple :</strong> infinitif + -ai, -as, -a, -ons, -ez, -ont.</li>
+                    </ul>
+                `,
+                examples: [
+                    'Présent (chanter) : je chante, nous chantons, elles chantent.',
+                    'Futur (voyager) : demain, je voyagerai, nous voyagerons, ils voyageront.'
+                ],
+                exercise: {
+                    question: 'Conjugue au futur simple : « L’année prochaine, nous _____ (planter) des arbres. »',
+                    options: ['plantons', 'planterons', 'planteront'],
+                    correctIndex: 1,
+                    explanation: 'Au futur avec « nous », on garde l’infinitif (planter) + ons → nous planterons.'
+                }
+            },
+            {
+                id: '4aep-3',
+                level: '4AEP',
+                category: 'Orthographe',
+                title: 'Les homophones grammaticaux : a / à et et / est',
+                objective: 'Ne plus confondre a/à et et/est dans une phrase.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>a / à :</strong> <strong>a</strong> (sans accent) est le verbe <em>avoir</em> (on peut le remplacer par <em>avait</em>). <strong>à</strong> (avec accent) est une préposition invariable.</li>
+                        <li><strong>est / et :</strong> <strong>est</strong> est le verbe <em>être</em> (remplaçable par <em>était</em>). <strong>et</strong> est une conjonction de coordination (remplaçable par <em>et puis</em>).</li>
+                    </ul>
+                `,
+                examples: [
+                    'Karim a (avait) mal à la tête.',
+                    'Le ciel est (était) bleu et (et puis) le soleil brille.'
+                ],
+                exercise: {
+                    question: 'Complète : « Sara ___ rangé ses livres ___ ses cahiers. »',
+                    options: ['à / est', 'a / et', 'a / est'],
+                    correctIndex: 1,
+                    explanation: '« Sara avait rangé (a) ses livres et puis (et) ses cahiers. »'
+                }
+            },
+
+            // ================= 5AEP =================
+            {
+                id: '5aep-1',
+                level: '5AEP',
+                category: 'Grammaire',
+                title: 'Les Compléments d’Objet : COD et COI',
+                objective: 'Distinguer le Complément d’Objet Direct (COD) du Complément d’Objet Indirect (COI).',
+                rule: `
+                    <p>Le complément d’objet complète le verbe et ne peut pas être supprimé :</p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li><strong>Le COD</strong> est relié directement au verbe. On pose la question : <em>Sujet + Verbe + QUI ? ou QUOI ?</em></li>
+                        <li><strong>Le COI</strong> est introduit par une préposition (<strong>à, de, au, aux, du, des</strong>). On pose la question : <em>Sujet + Verbe + À QUI ? À QUOI ? DE QUI ? DE QUOI ?</em></li>
+                    </ul>
+                `,
+                examples: [
+                    'L’artisan fabrique un tapis. → Fabrique quoi ? « un tapis » = COD.',
+                    'L’enfant parle à son grand-père. → Parle à qui ? « à son grand-père » = COI.'
+                ],
+                exercise: {
+                    question: 'Quelle est la fonction du groupe souligné : « Nous protégeons <u>la forêt</u>. » ?',
+                    options: ['Sujet', 'COD', 'COI'],
+                    correctIndex: 1,
+                    explanation: 'Nous protégeons quoi ? « la forêt » (relié directement sans préposition) → COD.'
+                }
+            },
+            {
+                id: '5aep-2',
+                level: '5AEP',
+                category: 'Conjugaison',
+                title: 'Le Passé Composé avec être et avoir',
+                objective: 'Former le passé composé et accorder le participe passé employé avec être.',
+                rule: `
+                    <p><strong>Passé composé = Auxiliaire (être ou avoir) au présent + Participe passé du verbe.</strong></p>
+                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                        <li>Avec l'auxiliaire <strong>avoir</strong>, le participe passé ne s'accorde jamais avec le sujet.</li>
+                        <li>Avec l'auxiliaire <strong>être</strong> (aller, venir, arriver, partir, tomber, entrer, sortir...), le participe passé <strong>s'accorde en genre et en nombre avec le sujet</strong>.</li>
+                    </ul>
+                `,
+                examples: [
+                    'Elles ont fini leurs devoirs. (Auxiliaire avoir → pas d’accord)',
+                    'Elles sont arrivées en avance. (Auxiliaire être → accord -ées avec Elles)'
+                ],
+                exercise: {
+                    question: 'Choisis la bonne orthographe : « Ma sœur et ma mère sont _____ au marché. » (aller)',
+                    options: ['allé', 'allés', 'allées'],
+                    correctIndex: 2,
+                    explanation: 'Le sujet « Ma sœur et ma mère » est féminin pluriel (elles). Avec être, on écrit « allées ».'
+                }
+            },
+            {
+                id: '5aep-3',
+                level: '5AEP',
+                category: 'Orthographe',
+                title: 'L’accord de l’adjectif qualificatif',
+                objective: 'Accorder correctement l’adjectif qualificatif avec le nom qu’il qualifie.',
+                rule: `
+                    <p>L’adjectif qualificatif s’accorde toujours en <strong>genre (masculin/féminin)</strong> et en <strong>nombre (singulier/pluriel)</strong> avec le nom auquel il se rapporte.</p>
+                `,
+                examples: [
+                    'Un grand jardin → Une grande maison',
+                    'Des paysages magnifiques → Des fleurs blanches'
+                ],
+                exercise: {
+                    question: 'Accorde l’adjectif : « Nous avons visité des villes _____ (ancien). »',
+                    options: ['anciens', 'ancienne', 'anciennes'],
+                    correctIndex: 2,
+                    explanation: '« des villes » est féminin pluriel, donc l’adjectif « ancien » devient « anciennes ».'
+                }
+            },
+
+            // ================= 6AEP (EXAMEN PROVINCIAL) =================
+            {
+                id: '6aep-1',
+                level: '6AEP',
+                category: 'Grammaire',
+                title: 'La voix active et la voix passive',
+                objective: 'Transformer une phrase de la voix active à la voix passive en respectant le temps du verbe.',
+                rule: `
+                    <p>Lorsqu’on passe de la <strong>voix active</strong> à la <strong>voix passive</strong> :</p>
+                    <ol class="list-decimal pl-5 mt-2 space-y-1">
+                        <li>Le <strong>COD</strong> de la phrase active devient le <strong>Sujet</strong> de la phrase passive.</li>
+                        <li>Le <strong>Sujet</strong> actif devient le <strong>Complément d’agent</strong> introduit par <em>par</em> (ou <em>de</em>).</li>
+                        <li>Le verbe se conjugue avec l’auxiliaire <strong>être au même temps que le verbe actif</strong> + participe passé accordé.</li>
+                    </ol>
+                `,
+                examples: [
+                    'Voix active (présent) : Les citoyens respectent le code de la route.',
+                    'Voix passive (présent) : Le code de la route est respecté par les citoyens.',
+                    'Voix active (passé composé) : Le vent a cassé la branche. → Voix passive : La branche a été cassée par le vent.'
+                ],
+                exercise: {
+                    question: 'Mets à la voix passive : « Les élèves nettoient la cour. »',
+                    options: [
+                        'La cour a été nettoyée par les élèves.',
+                        'La cour est nettoyée par les élèves.',
+                        'La cour sera nettoyée par les élèves.'
+                    ],
+                    correctIndex: 1,
+                    explanation: '« nettoient » est au présent → l’auxiliaire « être » doit être au présent (« est ») + « nettoyée » (accord avec la cour).'
+                }
+            },
+            {
+                id: '6aep-2',
+                level: '6AEP',
+                category: 'Grammaire',
+                title: 'Le discours direct et le discours indirect',
+                objective: 'Rapporter les paroles de quelqu’un en effectuant les transformations nécessaires.',
+                rule: `
+                    <p><strong>Le discours direct</strong> rapporte les paroles telles quelles avec deux points et des guillemets <em>(: « ... »)</em>.</p>
+                    <p class="mt-2"><strong>Le discours indirect</strong> supprime les guillemets et utilise un mot subordonnant (<strong>que, de + infinitif, si...</strong>). Attention aux changements des pronoms et des temps (si le verbe introducteur est au passé, le présent devient imparfait).</p>
+                `,
+                examples: [
+                    'Discours direct : Le médecin conseille au patient : « Prends tes médicaments. »',
+                    'Discours indirect : Le médecin conseille au patient de prendre ses médicaments.',
+                    'Discours direct : Il a dit : « Je suis fatigué. » → Discours indirect : Il a dit qu’il était fatigué.'
+                ],
+                exercise: {
+                    question: 'Transforme au discours indirect : « Le professeur déclare : "Vous avez réussi l’examen." »',
+                    options: [
+                        'Le professeur déclare que vous avez réussi l’examen.',
+                        'Le professeur déclare qu’ils ont réussi l’examen.',
+                        'Le professeur déclare si ils ont réussi l’examen.'
+                    ],
+                    correctIndex: 1,
+                    explanation: 'Le verbe introducteur « déclare » est au présent (pas de changement de temps), mais « Vous » devient « ils ».'
+                }
+            },
+            {
+                id: '6aep-3',
+                level: '6AEP',
+                category: 'Conjugaison',
+                title: 'Le Conditionnel Présent et l’Impératif Présent',
+                objective: 'Conjuguer les verbes usuels au conditionnel présent (politesse, souhait) et à l’impératif (ordre, conseil).',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>Le Conditionnel Présent :</strong> Radical du futur simple + terminaisons de l’imparfait (<strong>-ais, -ais, -ait, -ions, -iez, -aient</strong>). Ex : <em>Je voudrais, nous aimerions.</em></li>
+                        <li><strong>L’Impératif Présent :</strong> Se conjugue seulement à 3 personnes sans pronom sujet (<strong>tu, nous, vous</strong>). Attention : les verbes du 1er groupe ne prennent pas de <strong>-s</strong> à la 2e personne du singulier (<em>Écoute ! Mange !</em>).</li>
+                    </ul>
+                `,
+                examples: [
+                    'Conditionnel : Pourriez-vous m’indiquer le chemin de la gare ?',
+                    'Impératif : Protégeons notre environnement ! Économise l’eau !'
+                ],
+                exercise: {
+                    question: 'Quelle forme de l’impératif présent est correcte ?',
+                    options: ['Respectes le code de la route !', 'Respecte le code de la route !', 'Tu respecte le code de la route !'],
+                    correctIndex: 1,
+                    explanation: 'À l’impératif présent, les verbes du 1er groupe ne prennent pas de « s » avec « tu » et n’ont pas de pronom sujet.'
+                }
+            },
+            {
+                id: '6aep-4',
+                level: '6AEP',
+                category: 'Vocabulaire & Écrit',
+                title: 'Production écrite (6AEP) : Raconter un événement ou décrire',
+                objective: 'Rédiger un texte narratif ou descriptif cohérent de 6 à 8 lignes pour l’examen provincial.',
+                rule: `
+                    <p>Pour réussir la production écrite à l'examen normalisé de 6AEP :</p>
+                    <ol class="list-decimal pl-5 mt-2 space-y-1">
+                        <li><strong>Introduction (2 lignes) :</strong> Précise le cadre (Quand ? Où ? Qui ?).</li>
+                        <li><strong>Développement (4 lignes) :</strong> Raconte les actions dans l'ordre chronologique avec des connecteurs (<em>D’abord, Ensuite, Puis, Soudain...</em>) et des adjectifs précis.</li>
+                        <li><strong>Conclusion (2 lignes) :</strong> Exprime ton sentiment ou la morale de l’événement (<em>Enfin, j'étais très fier...</em>).</li>
+                    </ol>
+                `,
+                examples: [
+                    'Sujet type : Raconte en 7 lignes une journée de nettoyage organisée dans ton école.',
+                    'Utilise le passé composé et l’imparfait, vérifie la ponctuation et les accords.'
+                ],
+                exercise: {
+                    question: 'Quel connecteur logique utilise-t-on pour marquer la fin d’un récit ?',
+                    options: ['D’abord', 'Enfin', 'Ensuite'],
+                    correctIndex: 1,
+                    explanation: '« Enfin » permet d’introduire la dernière étape ou la conclusion du récit.'
+                }
+            },
+
+            // ================= 1AC (COLLÈGE) =================
+            {
+                id: '1ac-1',
+                level: '1AC',
+                category: 'Vocabulaire & Écrit',
+                title: 'Le conte : Structure narrative et formule d’ouverture',
+                objective: 'Identifier les 5 étapes du schéma narratif d’un conte merveilleux.',
+                rule: `
+                    <p>Un conte suit généralement <strong>5 étapes</strong> :</p>
+                    <ol class="list-decimal pl-5 mt-2 space-y-1">
+                        <li><strong>La situation initiale :</strong> Commence par une formule d’ouverture (<em>Il était une fois...</em>) et présente les personnages et le lieu à l’<strong>imparfait</strong>.</li>
+                        <li><strong>L’élément perturbateur :</strong> Un événement soudain bouleverse le calme (introduit par <em>Un jour, Soudain...</em> au <strong>passé simple</strong>).</li>
+                        <li><strong>Les péripéties :</strong> Les actions et épreuves vécues par le héros.</li>
+                        <li><strong>Le dénouement :</strong> La résolution du problème.</li>
+                        <li><strong>La situation finale :</strong> Le retour au calme et le bonheur du héros.</li>
+                    </ol>
+                `,
+                examples: [
+                    'Situation initiale : Il était une fois un pauvre bûcheron qui vivait dans une forêt.',
+                    'Élément perturbateur : Un jour, une fée apparut devant lui.'
+                ],
+                exercise: {
+                    question: 'Quel temps verbal domine dans la situation initiale d’un conte ?',
+                    options: ['Le futur simple', 'L’imparfait', 'L’impératif'],
+                    correctIndex: 1,
+                    explanation: 'L’imparfait est le temps de la description et des habitudes dans la situation initiale.'
+                }
+            },
+            {
+                id: '1ac-2',
+                level: '1AC',
+                category: 'Conjugaison',
+                title: 'Les temps du récit : Imparfait et Passé Simple',
+                objective: 'Maîtriser les valeurs et la conjugaison de l’imparfait et du passé simple dans le récit.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>L’imparfait</strong> exprime une action longue, une habitude ou une description (arrière-plan). Terminaisons : <em>-ais, -ais, -ait, -ions, -iez, -aient</em>.</li>
+                        <li><strong>Le passé simple</strong> exprime une action brève, soudaine et achevée (premier plan). Terminaisons 1er groupe : <em>-ai, -as, -a, -âmes, -âtes, -èrent</em>. Autres groupes : en <em>-i</em> ou en <em>-u</em> (<em>il prit, ils virent, il courut</em>).</li>
+                    </ul>
+                `,
+                examples: [
+                    'Le soleil brillait (imparfait : décor) quand le loup bondit (passé simple : action soudaine) hors du buisson.'
+                ],
+                exercise: {
+                    question: 'Conjugue au passé simple : « Soudain, les chevaliers _____ (entrer) dans le château. »',
+                    options: ['entraient', 'entrèrent', 'entreront'],
+                    correctIndex: 1,
+                    explanation: '« Soudain » annonce une action brève au passé simple. Avec « les chevaliers » (ils), entrer donne « entrèrent ».'
+                }
+            },
+            {
+                id: '1ac-3',
+                level: '1AC',
+                category: 'Grammaire',
+                title: 'L’expansion du nom et les substituts',
+                objective: 'Enrichir un nom et éviter les répétitions grâce aux substituts lexicaux et grammaticaux.',
+                rule: `
+                    <p><strong>Les 3 expansions du nom :</strong></p>
+                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                        <li>L’adjectif qualificatif (<em>un palais <strong>magnifique</strong></em>)</li>
+                        <li>Le complément du nom (<em>un palais <strong>de marbre</strong></em>)</li>
+                        <li>La proposition subordonnée relative (<em>un palais <strong>qui brille</strong></em>)</li>
+                    </ul>
+                    <p class="mt-2"><strong>Les substituts :</strong> Remplacent un mot déjà cité pour éviter la répétition. Ex : <em>Le roi</em> → <em>Il</em> (substitut grammatical) ou <em>le souverain</em> (substitut lexical).</p>
+                `,
+                examples: [
+                    'Une bague en or (complément du nom) qui appartenait à la princesse (subordonnée relative).'
+                ],
+                exercise: {
+                    question: 'Dans « Le courageux chevalier », quelle est la nature de l’expansion « courageux » ?',
+                    options: ['Complément du nom', 'Adjectif qualificatif', 'Subordonnée relative'],
+                    correctIndex: 1,
+                    explanation: '« courageux » est un adjectif qualificatif épithète lié au nom « chevalier ».'
+                }
+            },
+
+            // ================= 2AC (COLLÈGE) =================
+            {
+                id: '2ac-1',
+                level: '2AC',
+                category: 'Vocabulaire & Écrit',
+                title: 'Le texte théâtral : Scène d’exposition, répliques et didascalies',
+                objective: 'Comprendre la structure d’une pièce de théâtre et le rôle des didascalies.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>La scène d’exposition :</strong> C’est la première scène de la pièce (Acte I, Scène 1). Elle présente les personnages, le lieu, l’époque et le sujet de l’intrigue.</li>
+                        <li><strong>La réplique :</strong> Les paroles prononcées par un personnage. Une longue réplique s'appelle une <em>tirade</em> ; un personnage qui parle seul fait un <em>monologue</em>.</li>
+                        <li><strong>Les didascalies :</strong> Indications scéniques écrites en <em>italique</em> (gestes, ton, décor, entrées/sorties). Elles ne sont pas prononcées par les acteurs.</li>
+                    </ul>
+                `,
+                examples: [
+                    'HARPAGON (criant et se tenant la tête) : Au voleur ! Au voleur ! → « (criant et se tenant la tête) » est une didascalie.'
+                ],
+                exercise: {
+                    question: 'Comment appelle-t-on les indications en italique qui précisent les gestes des acteurs ?',
+                    options: ['Les tirades', 'Les didascalies', 'Les apartés'],
+                    correctIndex: 1,
+                    explanation: 'Les didascalies guident la mise en scène et le jeu des comédiens.'
+                }
+            },
+            {
+                id: '2ac-2',
+                level: '2AC',
+                category: 'Conjugaison',
+                title: 'Le Subjonctif Présent',
+                objective: 'Conjuguer les verbes au subjonctif présent après les expressions d’obligation, de souhait ou de sentiment.',
+                rule: `
+                    <p>Le subjonctif est le mode du souhait, du doute, de l’obligation (<em>Il faut que...</em>) ou du sentiment (<em>Je veux que, J’ai peur que...</em>).</p>
+                    <p class="mt-2"><strong>Terminaisons pour tous les verbes (sauf être et avoir) :</strong> <strong>-e, -es, -e, -ions, -iez, -ent</strong>.</p>
+                `,
+                examples: [
+                    'Il faut que tu fasses attention. (faire)',
+                    'Je souhaite que vous soyez heureux. (être)'
+                ],
+                exercise: {
+                    question: 'Conjugue au subjonctif présent : « Il faut que nous _____ (prendre) une décision. »',
+                    options: ['prenons', 'prenions', 'prendrons'],
+                    correctIndex: 1,
+                    explanation: 'Après « Il faut que », on emploie le subjonctif présent : que nous prenions.'
+                }
+            },
+            {
+                id: '2ac-3',
+                level: '2AC',
+                category: 'Grammaire',
+                title: 'L’expression de la cause et de la conséquence',
+                objective: 'Relier deux propositions en exprimant un rapport logique de cause ou de conséquence.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>La cause (le pourquoi) :</strong> <em>parce que, puisque, comme</em> (en début de phrase) + indicatif ; <em>à cause de, grâce à</em> + nom.</li>
+                        <li><strong>La conséquence (le résultat) :</strong> <em>donc, par conséquent, si bien que, tellement... que</em> + indicatif ; <em>pour que, afin que</em> (but) + subjonctif.</li>
+                    </ul>
+                `,
+                examples: [
+                    'Cause : L’élève a réussi grâce à son travail sérieux.',
+                    'Conséquence : Il a travaillé sérieusement, si bien qu’il a réussi.'
+                ],
+                exercise: {
+                    question: 'Quel articulateur exprime une cause positive ?',
+                    options: ['à cause de', 'grâce à', 'par conséquent'],
+                    correctIndex: 1,
+                    explanation: '« grâce à » introduit une cause ayant un résultat positif.'
+                }
+            },
+
+            // ================= 3AC (EXAMEN RÉGIONAL) =================
+            {
+                id: '3ac-1',
+                level: '3AC',
+                category: 'Vocabulaire & Écrit',
+                title: 'La nouvelle policière et la correspondance (Examen Régional)',
+                objective: 'Maîtriser les caractéristiques de la nouvelle policière et la mise en page de la lettre conventionnelle.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>La nouvelle :</strong> Récit court, centré sur un événement unique, avec peu de personnages et une <strong>chute</strong> (fin surprenante). Dans la <em>nouvelle policière</em>, on retrouve un méfait (crime/vol), des indices, des suspects, un mobile et un enquêteur.</li>
+                        <li><strong>La lettre conventionnelle (officielle) :</strong> Comporte 6 éléments obligatoires : <em>1. Lieu et date • 2. Coordonnées de l’expéditeur • 3. Coordonnées du destinataire • 4. Objet • 5. Formule d’appel (Monsieur le Directeur,) • 6. Corps de la lettre + Formule de politesse + Signature.</em></li>
+                    </ul>
+                `,
+                examples: [
+                    'Formule de politesse officielle : « Veuillez agréer, Monsieur le Directeur, l’expression de mes salutations distinguées. »'
+                ],
+                exercise: {
+                    question: 'Comment appelle-t-on la fin inattendue et surprenante d’une nouvelle ?',
+                    options: ['La didascalie', 'La chute', 'La morale'],
+                    correctIndex: 1,
+                    explanation: 'La chute est le dénouement brusque et souvent surprenant qui caractérise la nouvelle.'
+                }
+            },
+            {
+                id: '3ac-2',
+                level: '3AC',
+                category: 'Grammaire',
+                title: 'Les propositions subordonnées (Relative, Complétive, Circonstancielle)',
+                objective: 'Identifier la nature et la fonction des différentes propositions subordonnées.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>Subordonnée Relative :</strong> Complète un nom (l'antécédent) et est introduite par un pronom relatif (<em>qui, que, quoi, dont, où</em>).</li>
+                        <li><strong>Subordonnée Complétive :</strong> Complète un verbe (souvent COD) et est introduite par la conjonction <em>que</em>.</li>
+                        <li><strong>Subordonnée Circonstancielle :</strong> Exprime une circonstance (temps, cause, conséquence, condition, opposition/concession).</li>
+                    </ul>
+                `,
+                examples: [
+                    'Relative : L’indice [que l’inspecteur a trouvé] est décisif. (complète le nom « indice »)',
+                    'Complétive : L’inspecteur pense [que le coupable est ici]. (complète le verbe « pense »)'
+                ],
+                exercise: {
+                    question: 'Dans « Je sais que tu dis la vérité », quelle est la nature de la subordonnée « que tu dis la vérité » ?',
+                    options: ['Subordonnée relative', 'Subordonnée conjonctive complétive', 'Subordonnée de cause'],
+                    correctIndex: 1,
+                    explanation: 'Elle complète le verbe « sais » (Je sais quoi ? → COD) et est introduite par « que ».'
+                }
+            },
+            {
+                id: '3ac-3',
+                level: '3AC',
+                category: 'Grammaire',
+                title: 'L’expression de la condition et de l’opposition / concession',
+                objective: 'Utiliser correctement « si » (concordance des temps) et les outils de l’opposition/concession.',
+                rule: `
+                    <p><strong>La condition avec « Si » (attention aux temps) :</strong></p>
+                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                        <li>Si + Présent → <strong>Futur simple</strong> (<em>Si tu révises, tu réussiras.</em>)</li>
+                        <li>Si + Imparfait → <strong>Conditionnel présent</strong> (<em>Si tu révisais, tu réussirais.</em>)</li>
+                        <li>Si + Plus-que-parfait → <strong>Conditionnel passé</strong> (<em>Si tu avais révisé, tu aurais réussi.</em>)</li>
+                    </ul>
+                    <p class="mt-2"><strong>Opposition / Concession :</strong> <em>mais, cependant, pourtant</em> (coordination) ; <em>bien que, quoique</em> + <strong>subjonctif</strong> ; <em>malgré</em> + <strong>nom</strong>.</p>
+                `,
+                examples: [
+                    'Bien qu’il soit tard (subjonctif), le détective poursuit son enquête.',
+                    'Malgré la pluie (nom), nous sommes sortis.'
+                ],
+                exercise: {
+                    question: 'Complète en respectant la concordance des temps : « Si le suspect avouait, le juge _____ (être) plus clément. »',
+                    options: ['sera', 'serait', 'est'],
+                    correctIndex: 1,
+                    explanation: 'Si + imparfait (avouait) entraîne le conditionnel présent : « serait ».'
+                }
+            },
+            {
+                id: '3ac-4',
+                level: '3AC',
+                category: 'Vocabulaire & Écrit',
+                title: 'Les figures de style essentielles (Comparaison, Métaphore, Personnification, Hyperbole)',
+                objective: 'Repérer et analyser les principales figures de style dans un texte littéraire.',
+                rule: `
+                    <ul class="space-y-2">
+                        <li><strong>La comparaison :</strong> Rapproche deux éléments à l’aide d’un outil de comparaison (<em>comme, tel, pareil à, ressembler à</em>). Ex : <em>Il est courageux comme un lion.</em></li>
+                        <li><strong>La métaphore :</strong> Comparaison sans outil de comparaison. Ex : <em>Cet homme est un lion.</em></li>
+                        <li><strong>La personnification :</strong> Attribue des caractéristiques humaines à un objet ou un animal. Ex : <em>Le vent hurlait de colère.</em></li>
+                        <li><strong>L’hyperbole :</strong> Exagération forte pour frapper l’esprit. Ex : <em>Je meurs de soif ! Verser un torrent de larmes.</em></li>
+                    </ul>
+                `,
+                examples: [
+                    '« La nuit enveloppait la ville de son manteau noir. » → Métaphore / Personnification.'
+                ],
+                exercise: {
+                    question: 'Quelle figure de style reconnais-tu dans : « Ce cartable pèse une tonne ! » ?',
+                    options: ['Une comparaison', 'Une hyperbole', 'Une personnification'],
+                    correctIndex: 1,
+                    explanation: 'Dire qu’un cartable pèse une tonne est une exagération : c’est une hyperbole.'
+                }
+            }
+        ];
+
+        // ==========================================
+        // 2. EXAMS & CONTROLS DATA (WITH SOLUTIONS)
+        // ==========================================
+        const EXAMS = [
+            {
+                id: 'exam-6aep-1',
+                level: '6AEP',
+                cycle: 'PRIMAIRE',
+                type: 'Examen Normalisé',
+                title: 'Examen Normalisé Provincial - 6ème Année Primaire (6AEP)',
+                duration: '1h 30min',
+                totalPoints: '40 points (ramené sur 10)',
+                theme: 'La citoyenneté et la protection de l’environnement',
+                textTitle: 'Une école verte et citoyenne',
+                textBody: `
+                    <p class="mb-3">Chaque printemps, les élèves de l’école Al Massira organisent une grande campagne écologique pour embellir leur établissement. Dès huit heures du matin, filles et garçons se rassemblent dans la cour avec des pelles, des arrosoirs et de jeunes arbustes offerts par l’association du quartier.</p>
+                    <p class="mb-3">Sous les conseils de leurs enseignants, les élèves creusent la terre, plantent des oliviers et installent des poubelles de tri sélectif. « Protéger la nature est le devoir de chaque citoyen », déclare la directrice avec fierté.</p>
+                    <p>À midi, la cour est complètement transformée. Tous les participants sont fatigués mais heureux d’avoir contribué à rendre leur école plus propre et plus accueillante.</p>
+                `,
+                comprehension: [
+                    '1. Quel est le titre de ce texte ? (1 pt)',
+                    '2. Qui organise la campagne écologique et à quelle saison ? (2 pts)',
+                    '3. Cite deux actions réalisées par les élèves dans la cour. (2 pts)',
+                    '4. Pourquoi les participants sont-ils heureux à midi ? (2 pts)'
+                ],
+                langue: [
+                    '<strong>Lexique (3 pts) :</strong> Trouve dans le texte le synonyme de « content » et l’antonyme (contraire) de « sale ».',
+                    '<strong>Grammaire (6 pts) :</strong><br>a) Souligne le COD dans : « Les élèves plantent des oliviers. »<br>b) Mets à la voix passive : « L’association offre de jeunes arbustes. »<br>c) Transforme au discours indirect : La directrice déclare : « Protéger la nature est un devoir. »',
+                    '<strong>Conjugaison (6 pts) :</strong> Conjugue les verbes entre parenthèses aux temps demandés :<br>a) Demain, nous (arroser - futur simple) les plantes.<br>b) Hier, les filles (venir - passé composé) tôt à l’école.',
+                    '<strong>Orthographe (3 pts) :</strong> Complète par (a / à) ou (et / est) : « L’école ___ propre ___ accueillante grâce ___ l’effort de tous. »'
+                ],
+                production: {
+                    prompt: 'Tu as participé avec tes camarades à une action citoyenne (nettoyage de ton quartier ou plantation d’arbres). Raconte en 7 à 8 lignes ce que vous avez fait et exprime tes sentiments.',
+                    tips: 'Utilise le passé composé et l’imparfait, emploie des connecteurs (D’abord, Ensuite, Enfin) et veille aux accords.'
+                },
+                correction: {
+                    comprehension: [
+                        '1. Le titre du texte est : « Une école verte et citoyenne ».',
+                        '2. Ce sont les élèves de l’école Al Massira qui organisent cette campagne chaque printemps.',
+                        '3. Ils creusent la terre, plantent des oliviers et installent des poubelles de tri sélectif.',
+                        '4. Ils sont heureux parce qu’ils ont contribué à rendre leur école plus propre et plus accueillante.'
+                    ],
+                    langue: [
+                        '<strong>Lexique :</strong> Synonyme de content = <em>heureux</em>. Contraire de sale = <em>propre</em>.',
+                        '<strong>Grammaire :</strong><br>a) COD = <em>des oliviers</em>.<br>b) Voix passive : <em>De jeunes arbustes sont offerts par l’association.</em><br>c) Discours indirect : <em>La directrice déclare que protéger la nature est un devoir.</em>',
+                        '<strong>Conjugaison :</strong><br>a) Demain, nous <em>arroserons</em> les plantes.<br>b) Hier, les filles <em>sont venues</em> tôt à l’école.',
+                        '<strong>Orthographe :</strong> « L’école <strong>est</strong> propre <strong>et</strong> accueillante grâce <strong>à</strong> l’effort de tous. »'
+                    ],
+                    productionModel: `
+                        <p class="italic text-slate-700 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                            « Dimanche dernier, mes camarades et moi avons décidé de nettoyer le jardin de notre quartier qui était rempli de déchets. D’abord, nous avons mis des gants et nous avons ramassé tous les sacs en plastique. Ensuite, les garçons ont arrosé les fleurs tandis que les filles ont peint les bancs en bois. Enfin, nous avons installé des panneaux pour sensibiliser les habitants. À la fin de la journée, notre jardin était magnifique et j’étais très fier de ce travail d’équipe ! »
+                        </p>
+                    `
+                }
+            },
+            {
+                id: 'exam-3ac-1',
+                level: '3AC',
+                cycle: 'COLLEGE',
+                type: 'Examen Normalisé',
+                title: 'Examen Normalisé Régional - 3ème Année Collège (3AC)',
+                duration: '2h 00min',
+                totalPoints: '20 points (Compréhension 6 pts / Langue 6 pts / Écrit 8 pts)',
+                theme: 'La nouvelle policière (Enquête et mystère)',
+                textTitle: 'Le mystère du coffre-fort de la villa',
+                textBody: `
+                    <p class="mb-3">Il pleuvait à verse lorsque l’inspecteur Tazi pénétra dans le bureau sombre de Monsieur Bennani. Le riche collectionneur, pâle comme un linge, montra du doigt le coffre-fort grand ouvert derrière un tableau décroché. « On m’a dérobé un manuscrit ancien d’une valeur inestimable ! » s’exclama-t-il d’une voix tremblante.</p>
+                    <p class="mb-3">L’inspecteur observa attentivement la pièce. Aucune fenêtre n’était brisée et la serrure du coffre ne portait aucune trace d’effraction. Soudain, son regard fut attiré par de fines traces de boue rougeâtre près du bureau, ainsi qu’un bouton doré tombé sous le fauteuil.</p>
+                    <p>« Qui possède la combinaison de ce coffre ? » demanda calmement Tazi. « Uniquement moi et mon secrétaire particulier, Rachid, mais il est en voyage à Marrakech depuis hier », répondit Bennani. L’inspecteur sourit en ramassant le bouton : il savait déjà que le coupable n’avait jamais quitté la ville.</p>
+                `,
+                comprehension: [
+                    '1. Complète le tableau suivant : Genre du texte | Personnage enquêteur | Objet volé. (1,5 pt)',
+                    '2. Pourquoi l’inspecteur déduit-il que le voleur connaissait le code du coffre ? (1,5 pt)',
+                    '3. Relève dans le texte deux indices découverts par l’inspecteur Tazi. (1,5 pt)',
+                    '4. À ton avis, pourquoi l’inspecteur pense-t-il que le secrétaire Rachid est suspect ? Justifie ta réponse. (1,5 pt)'
+                ],
+                langue: [
+                    '1. Relève dans le texte le champ lexical de l’enquête policière (4 mots ou expressions). (1 pt)',
+                    '2. Identifie la figure de style dans la phrase : « Le riche collectionneur, pâle comme un linge... » (1 pt)',
+                    '3. Précise la nature et la fonction de la subordonnée soulignée : « Il savait <u>que le coupable n’avait jamais quitté la ville</u>. » (1 pt)',
+                    '4. Relie les deux propositions suivantes pour exprimer la concession en utilisant « bien que » : « Il pleuvait à verse. L’inspecteur examinait chaque détail avec calme. » (1,5 pt)',
+                    '5. Réécris la phrase en commençant par « Si » : « Le voleur a laissé des traces, donc l’inspecteur l’a identifié. » → « Si le voleur n’avait pas laissé de traces, l’inspecteur... » (1,5 pt)'
+                ],
+                production: {
+                    prompt: 'Rédige la suite de cette nouvelle policière (en une douzaine de lignes) dans laquelle tu racontes comment l’inspecteur Tazi confond le coupable grâce aux indices trouvés et résout l’énigme.',
+                    tips: 'Respecte les temps du récit (imparfait / passé simple), intègre un court dialogue, et termine par une chute efficace.'
+                },
+                correction: {
+                    comprehension: [
+                        '1. Genre : Nouvelle policière | Enquêteur : L’inspecteur Tazi | Objet volé : Un manuscrit ancien.',
+                        '2. Parce que la serrure du coffre ne portait aucune trace d’effraction et aucune fenêtre n’était brisée.',
+                        '3. Deux indices : de fines traces de boue rougeâtre et un bouton doré.',
+                        '4. Parce que Rachid est la seule autre personne à connaître la combinaison du coffre et son alibi (voyage à Marrakech) semble faux au vu des indices.'
+                    ],
+                    langue: [
+                        '1. Champ lexical de l’enquête : <em>inspecteur, dérobé, coffre-fort, effraction, indices, coupable</em>.',
+                        '2. Figure de style : Une <strong>comparaison</strong> (outil : « comme »).',
+                        '3. Nature : Proposition subordonnée conjonctive complétive. Fonction : COD du verbe « savait ».',
+                        '4. Concession : « <strong>Bien qu’il plût</strong> (ou <em>bien qu’il pleuve</em>) à verse, l’inspecteur examinait chaque détail avec calme. »',
+                        '5. Condition : « Si le voleur n’avait pas laissé de traces, l’inspecteur <strong>ne l’aurait pas identifié</strong>. » (Conditionnel passé)'
+                    ],
+                    productionModel: `
+                        <p class="italic text-slate-700 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                            « L’inspecteur Tazi demanda immédiatement à voir le manteau de pluie du secrétaire Rachid, qui prétendait rentrer tout juste de la gare. Lorsque le jeune homme entra dans le salon, l’inspecteur remarqua aussitôt qu’il manquait un bouton doré à sa veste et que ses chaussures étaient couvertes de terre rougeâtre, identique à celle du jardin de la villa.<br>
+                            — Vous n’êtes jamais allé à Marrakech, Monsieur Rachid, déclara Tazi d’un ton ferme en lui tendant le bouton. Le train a été annulé hier soir à cause de l’orage !<br>
+                            Pris au piège, le secrétaire blêmit et avoua avoir caché le manuscrit dans sa valise pour payer ses dettes. Monsieur Bennani retrouva son précieux trésor, saluant le flair exceptionnel de l’inspecteur. »
+                        </p>
+                    `
+                }
+            },
+            {
+                id: 'exam-4aep-1',
+                level: '4AEP',
+                cycle: 'PRIMAIRE',
+                type: 'Contrôle Continu',
+                title: 'Contrôle Continu N°1 - 4ème Année Primaire (4AEP)',
+                duration: '45 min',
+                totalPoints: '20 points',
+                theme: 'La civilisation marocaine et l’artisanat',
+                textTitle: 'Les artisans de Fès',
+                textBody: `
+                    <p>Dans la vieille médina de Fès, les artisans travaillent avec passion depuis des siècles. Le potier façonne de beaux vases en argile, tandis que le tanneur colore le cuir dans de grands bassins. Les touristes admirent ces objets magnifiques et achètent souvent des souvenirs.</p>
+                `,
+                comprehension: [
+                    '1. Où travaillent les artisans cités dans le texte ? (2 pts)',
+                    '2. Que fabrique le potier ? (2 pts)'
+                ],
+                langue: [
+                    '<strong>Grammaire (5 pts) :</strong> Souligne le sujet et entoure le verbe : « Les touristes admirent ces objets. »',
+                    '<strong>Conjugaison (6 pts) :</strong> Conjugue au présent de l’indicatif :<br>a) Nous (visiter) la médina.<br>b) Les artisans (fabriquer) des tapis.',
+                    '<strong>Orthographe (5 pts) :</strong> Complète par (a / à) ou (et / est) : « Le potier ___ habile ___ il travaille ___ Fès. »'
+                ],
+                production: {
+                    prompt: 'Mets les mots suivants en ordre pour former une phrase correcte : « marocain / Le / tapis / très / est / beau. »',
+                    tips: 'N’oublie pas la majuscule au début et le point à la fin.'
+                },
+                correction: {
+                    comprehension: [
+                        '1. Ils travaillent dans la vieille médina de Fès.',
+                        '2. Le potier fabrique (façonne) de beaux vases en argile.'
+                    ],
+                    langue: [
+                        '<strong>Grammaire :</strong> Sujet : <u>Les touristes</u> | Verbe : (admirent).',
+                        '<strong>Conjugaison :</strong> a) Nous <em>visitons</em> la médina. b) Les artisans <em>fabriquent</em> des tapis.',
+                        '<strong>Orthographe :</strong> « Le potier <strong>est</strong> habile <strong>et</strong> il travaille <strong>à</strong> Fès. »'
+                    ],
+                    productionModel: `
+                        <p class="italic text-slate-700 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                            « Le tapis marocain est très beau. »
+                        </p>
+                    `
+                }
+            },
+            {
+                id: 'exam-1ac-1',
+                level: '1AC',
+                cycle: 'COLLEGE',
+                type: 'Contrôle Continu',
+                title: 'Contrôle Continu N°1 - 1ère Année Collège (1AC)',
+                duration: '1h 00min',
+                totalPoints: '20 points',
+                theme: 'Le conte merveilleux',
+                textTitle: 'Le pêcheur et le poisson d’or',
+                textBody: `
+                    <p class="mb-2">Il était une fois un vieux pêcheur qui habitait avec sa femme dans une misérable cabane au bord de la mer. Chaque matin, il jetait son filet dans les vagues bleues mais ne prenait que de petits poissons.</p>
+                    <p>Un jour, alors qu’il tirait son filet très lourd, il découvrit un magnifique poisson aux écailles d’or pur. Soudain, le poisson ouvrit la bouche et lui parla d’une voix douce : « Relâche-moi dans la mer, brave pêcheur, et je réaliserai ton vœu le plus cher ! »</p>
+                `,
+                comprehension: [
+                    '1. Relève la formule d’ouverture de ce conte. (1 pt)',
+                    '2. Où vivaient le pêcheur et sa femme ? (1,5 pt)',
+                    '3. Quel événement extraordinaire se produit dans le deuxième paragraphe ? (2,5 pts)'
+                ],
+                langue: [
+                    '1. Relève deux expansions du nom dans le texte et précise leur nature. (3 pts)',
+                    '2. Conjugue les verbes entre parenthèses à l’imparfait ou au passé simple selon le sens : « Le pêcheur (être) pauvre. Un matin, il (attraper) un poisson magique. » (4 pts)',
+                    '3. Par quel substitut grammatical est remplacé « le poisson » dans « et lui parla » ? (2 pts)'
+                ],
+                production: {
+                    prompt: 'Imagine en 6 à 8 lignes le vœu que le pêcheur demande au poisson d’or et ce qui se passe ensuite.',
+                    tips: 'Utilise le passé simple pour les actions et l’imparfait pour les descriptions.'
+                },
+                correction: {
+                    comprehension: [
+                        '1. Formule d’ouverture : « Il était une fois ».',
+                        '2. Ils vivaient dans une misérable cabane au bord de la mer.',
+                        '3. Le pêcheur attrape un poisson aux écailles d’or qui se met à lui parler.'
+                    ],
+                    langue: [
+                        '1. Expansions : « misérable » (adjectif qualificatif), « de la mer » (complément du nom), « aux écailles d’or pur » (complément du nom).',
+                        '2. « Le pêcheur <strong>était</strong> (imparfait) pauvre. Un matin, il <strong>attrapa</strong> (passé simple) un poisson magique. »',
+                        '3. Il est remplacé par le pronom personnel « <strong>lui</strong> ».'
+                    ],
+                    productionModel: `
+                        <p class="italic text-slate-700 bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                            « Ému par la gentillesse du poisson, le brave homme le remit doucement dans l’eau sans rien demander. Mais lorsqu’il rentra chez lui, quelle ne fut pas sa surprise ! Sa vieille cabane s’était transformée en une belle maison entourée d’un jardin fleuri, et une table garnie de mets délicieux les attendait. »
+                        </p>
+                    `
+                }
+            }
+        ];
+
+        // ==========================================
+        // 3. QUIZ QUESTION BANK (PRIMAIRE & COLLÈGE)
+        // ==========================================
+        const QUIZ_BANK = {
+            PRIMAIRE: [
+                {
+                    category: 'Conjugaison (3AEP-4AEP)',
+                    question: 'Complète au présent : « Les élèves _____ attentivement la maîtresse. » (écouter)',
+                    options: ['écoute', 'écoutent', 'écoutons'],
+                    correctIndex: 1,
+                    explanation: 'Le sujet « Les élèves » correspond à « ils ». Au présent, les verbes du 1er groupe prennent -ent : écoutent.'
+                },
+                {
+                    category: 'Orthographe (4AEP-5AEP)',
+                    question: 'Choisis les bons homophones : « Mon frère ___ acheté un ballon ___ une raquette. »',
+                    options: ['à / est', 'a / et', 'a / est'],
+                    correctIndex: 1,
+                    explanation: '« a » est le verbe avoir (avait acheté) et « et » relie deux noms (et puis).'
+                },
+                {
+                    category: 'Grammaire (5AEP)',
+                    question: 'Quelle est la fonction du groupe souligné : « Le jardinier arrose <u>les fleurs</u>. » ?',
+                    options: ['Sujet', 'COD', 'COI'],
+                    correctIndex: 1,
+                    explanation: 'Le jardinier arrose quoi ? « les fleurs » (sans préposition) → Complément d’Objet Direct (COD).'
+                },
+                {
+                    category: 'Conjugaison (5AEP-6AEP)',
+                    question: 'Accorde le participe passé : « Mes cousines sont _____ de Casablanca hier. » (arriver)',
+                    options: ['arrivé', 'arrivés', 'arrivées'],
+                    correctIndex: 2,
+                    explanation: 'Avec l’auxiliaire « être », le participe passé s’accorde avec le sujet féminin pluriel « Mes cousines » → arrivées.'
+                },
+                {
+                    category: 'Grammaire (6AEP)',
+                    question: 'Transforme à la voix passive : « Le vent ferme la porte. »',
+                    options: ['La porte est fermée par le vent.', 'La porte a été fermée par le vent.', 'La porte était fermée par le vent.'],
+                    correctIndex: 0,
+                    explanation: 'Le verbe « ferme » est au présent, donc on utilise « est fermée » au présent.'
+                },
+                {
+                    category: 'Conjugaison (6AEP)',
+                    question: 'Quel verbe est conjugué au conditionnel présent ?',
+                    options: ['Je partirai demain.', 'Je partirais volontiers.', 'Je partais tôt.'],
+                    correctIndex: 1,
+                    explanation: 'Radical du futur (partir-) + terminaison de l’imparfait (-ais) = conditionnel présent.'
+                },
+                {
+                    category: 'Orthographe (5AEP)',
+                    question: 'Accorde l’adjectif : « Elle porte une robe _____ (blanc). »',
+                    options: ['blanc', 'blanche', 'blanches'],
+                    correctIndex: 1,
+                    explanation: 'Le féminin de « blanc » est « blanche » (une robe blanche).'
+                },
+                {
+                    category: 'Conjugaison (4AEP)',
+                    question: 'Complète au futur simple : « Demain, vous _____ (aller) à la bibliothèque. »',
+                    options: ['allez', 'irez', 'allerez'],
+                    correctIndex: 1,
+                    explanation: 'Le verbe « aller » est irrégulier au futur simple : j’irai, tu iras, il ira, nous irons, vous irez, ils iront.'
+                },
+                {
+                    category: 'Grammaire (6AEP)',
+                    question: 'Transforme au discours indirect : « Ali dit : "Je suis prêt." »',
+                    options: ['Ali dit que je suis prêt.', 'Ali dit qu’il est prêt.', 'Ali dit qu’il était prêt.'],
+                    correctIndex: 1,
+                    explanation: 'Le verbe introducteur « dit » est au présent, donc le temps ne change pas, mais « Je » devient « il ».'
+                },
+                {
+                    category: 'Conjugaison (6AEP)',
+                    question: 'Conjugue à l’impératif présent (2e pers. singulier) : « _____ tes leçons avant de jouer ! » (réviser)',
+                    options: ['Révises', 'Révise', 'Réviser'],
+                    correctIndex: 1,
+                    explanation: 'À l’impératif présent, les verbes du 1er groupe ne prennent jamais de -s à la 2e personne du singulier : Révise !'
+                }
+            ],
+            COLLEGE: [
+                {
+                    category: 'Conjugaison (1AC)',
+                    question: 'Quel temps est utilisé pour une action soudaine de premier plan dans un récit au passé ?',
+                    options: ['L’imparfait', 'Le passé simple', 'Le plus-que-parfait'],
+                    correctIndex: 1,
+                    explanation: 'Le passé simple exprime les actions brèves et soudaines qui font avancer l’histoire.'
+                },
+                {
+                    category: 'Grammaire (1AC)',
+                    question: 'Dans « Le château du roi », quelle est la fonction de « du roi » ?',
+                    options: ['Adjectif épithète', 'Complément du nom', 'COD'],
+                    correctIndex: 1,
+                    explanation: '« du roi » est un groupe nominal introduit par la préposition « du » (de + le) qui complète le nom « château ».'
+                },
+                {
+                    category: 'Théâtre (2AC)',
+                    question: 'Comment appelle-t-on une longue réplique prononcée par un personnage de théâtre ?',
+                    options: ['Une didascalie', 'Une tirade', 'Un prologue'],
+                    correctIndex: 1,
+                    explanation: 'Une tirade est une longue suite de phrases dite sans interruption par un personnage.'
+                },
+                {
+                    category: 'Conjugaison (2AC)',
+                    question: 'Complète au subjonctif présent : « Il faut que tu _____ (savoir) la vérité. »',
+                    options: ['sais', 'saches', 'sauras'],
+                    correctIndex: 1,
+                    explanation: 'Le verbe « savoir » au subjonctif présent donne : que je sache, que tu saches, qu’il sache...'
+                },
+                {
+                    category: 'Logique (2AC-3AC)',
+                    question: 'Quel subordonnant est toujours suivi du mode subjonctif ?',
+                    options: ['parce que', 'bien que', 'puisque'],
+                    correctIndex: 1,
+                    explanation: '« Bien que » (et « quoique ») exprime la concession et exige le mode subjonctif.'
+                },
+                {
+                    category: 'Grammaire (3AC)',
+                    question: 'Dans « L’indice que tu as trouvé est capital », quelle est la nature de « que tu as trouvé » ?',
+                    options: ['Subordonnée complétive', 'Subordonnée relative', 'Subordonnée de conséquence'],
+                    correctIndex: 1,
+                    explanation: 'Elle complète le nom antécédent « L’indice » et est introduite par le pronom relatif « que ».'
+                },
+                {
+                    category: 'Concordance (3AC)',
+                    question: 'Complète : « Si tu avais écouté mes conseils, tu _____ (éviter) cet accident. »',
+                    options: ['éviterais', 'aurais évité', 'éviteras'],
+                    correctIndex: 1,
+                    explanation: 'Si + plus-que-parfait (avais écouté) → Conditionnel passé (aurais évité).'
+                },
+                {
+                    category: 'Figures de style (3AC)',
+                    question: 'Identifie la figure de style : « Ses yeux étaient deux étoiles brillant dans la nuit. »',
+                    options: ['Une comparaison', 'Une métaphore', 'Une antithèse'],
+                    correctIndex: 1,
+                    explanation: 'C’est une comparaison sans outil de comparaison (yeux = étoiles) : donc une métaphore.'
+                },
+                {
+                    category: 'La Nouvelle (3AC)',
+                    question: 'Qu’est-ce que « la chute » dans une nouvelle policière ou réaliste ?',
+                    options: ['Le début de l’enquête', 'La fin brève et inattendue du récit', 'La description du lieu du crime'],
+                    correctIndex: 1,
+                    explanation: 'La chute est le dénouement surprenant qui clôt la nouvelle.'
+                },
+                {
+                    category: 'Correspondance (3AC)',
+                    question: 'Dans une lettre conventionnelle (officielle), où place-t-on l’objet de la lettre ?',
+                    options: ['Tout en bas après la signature', 'Avant la formule d’appel (Monsieur le Directeur,)', 'Dans la formule de politesse'],
+                    correctIndex: 1,
+                    explanation: 'L’objet résume le motif de la lettre et se place juste avant la formule d’appel.'
+                }
+            ]
+        };
+
+        // ==========================================
+        // 4. STATE MANAGEMENT & LOCAL STORAGE
+        // ==========================================
+        let state = {
+            activeTab: 'accueil',
+            selectedCycle: 'ALL',
+            selectedLevel: '6AEP',
+            selectedCategory: 'ALL',
+            completedLessons: JSON.parse(localStorage.getItem('ff_maroc_completed') || '[]'),
+            currentModalLessonId: null,
+            currentModalExamId: null,
+            examCorrectionVisible: false,
+            quiz: {
+                level: 'PRIMAIRE',
+                questions: [],
+                currentIndex: 0,
+                score: 0,
+                answered: false
+            }
+        };
+
+        function saveProgress() {
+            localStorage.setItem('ff_maroc_completed', JSON.stringify(state.completedLessons));
+            updateGlobalProgressUI();
+            renderHomeGrids();
+            if (state.activeTab === 'niveaux') {
+                renderLevelBanner();
+                renderLessonsGrid();
+            }
+        }
+
+        function resetAllProgress() {
+            state.completedLessons = [];
+            saveProgress();
+        }
+
+        // ==========================================
+        // 5. NAVIGATION & UI SWITCHING
+        // ==========================================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+
+            // Hide all sections
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // Update desktop nav styling
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-royal-800', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white', 'text-royal-800', 'shadow-sm');
+                activeBtn.classList.remove('text-slate-600');
+            }
+
+            // Refresh view content
+            if (tabName === 'niveaux') {
+                renderLevelPills();
+                renderLevelBanner();
+                renderLessonsGrid();
+            } else if (tabName === 'examens') {
+                renderExamsList();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mobile-nav');
+            nav.classList.toggle('hidden');
+        }
+
+        function selectLevelAndGo(levelId) {
+            state.selectedLevel = levelId;
+            state.selectedCycle = 'ALL';
+            state.selectedCategory = 'ALL';
+            switchTab('niveaux');
+        }
+
+        // ==========================================
+        // 6. GLOBAL SEARCH FUNCTIONALITY
+        // ==========================================
+        function handleSearch(query) {
+            const dropdown = document.getElementById('search-results-dropdown');
+            const clearBtn = document.getElementById('clear-search-btn');
+            const trimmed = query.trim().toLowerCase();
+
+            if (!trimmed) {
+                dropdown.classList.add('hidden');
+                clearBtn.classList.add('hidden');
+                return;
+            }
+
+            clearBtn.classList.remove('hidden');
+
+            const matchedLessons = LESSONS.filter(l =>
+                l.title.toLowerCase().includes(trimmed) ||
+                l.category.toLowerCase().includes(trimmed) ||
+                l.level.toLowerCase().includes(trimmed) ||
+                l.objective.toLowerCase().includes(trimmed)
+            );
+
+            const matchedExams = EXAMS.filter(e =>
+                e.title.toLowerCase().includes(trimmed) ||
+                e.theme.toLowerCase().includes(trimmed) ||
+                e.level.toLowerCase().includes(trimmed)
+            );
+
+            if (matchedLessons.length === 0 && matchedExams.length === 0) {
+                const safeQuery = query.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+                dropdown.innerHTML = `<div class="p-4 text-center text-sm text-slate-500">Aucun résultat pour « <strong>${safeQuery}</strong> »</div>`;
+            } else {
+                let html = '';
+                if (matchedLessons.length > 0) {
+                    html += `<div class="px-3 py-1.5 text-xs font-extrabold text-slate-400 uppercase">Leçons (${matchedLessons.length})</div>`;
+                    matchedLessons.forEach(l => {
+                        html += `
+                            <button onclick="openLessonModal('${l.id}'); clearSearch()" class="w-full text-left p-2.5 hover:bg-royal-50 rounded-xl flex items-center justify-between gap-2 transition">
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">${l.title}</p>
+                                    <p class="text-xs text-slate-500">${l.category}</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-royal-100 text-royal-800 shrink-0">${l.level}</span>
+                            </button>
+                        `;
+                    });
+                }
+                if (matchedExams.length > 0) {
+                    html += `<div class="px-3 py-1.5 mt-1 text-xs font-extrabold text-slate-400 uppercase border-t border-slate-100">Examens & Contrôles (${matchedExams.length})</div>`;
+                    matchedExams.forEach(e => {
+                        html += `
+                            <button onclick="openExamModal('${e.id}'); clearSearch()" class="w-full text-left p-2.5 hover:bg-emerald-50 rounded-xl flex items-center justify-between gap-2 transition">
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">${e.title}</p>
+                                    <p class="text-xs text-slate-500">${e.theme}</p>
+                                </div>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-extrabold bg-emerald-100 text-emerald-800 shrink-0">${e.level}</span>
+                            </button>
+                        `;
+                    });
+                }
+                dropdown.innerHTML = html;
+            }
+            dropdown.classList.remove('hidden');
+        }
+
+        function clearSearch() {
+            document.getElementById('global-search').value = '';
+            document.getElementById('search-results-dropdown').classList.add('hidden');
+            document.getElementById('clear-search-btn').classList.add('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const searchInput = document.getElementById('global-search');
+            const dropdown = document.getElementById('search-results-dropdown');
+            if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // ==========================================
+        // 7. HOME & LEVELS RENDERING
+        // ==========================================
+        function getLevelStats(levelId) {
+            const levelLessons = LESSONS.filter(l => l.level === levelId);
+            const completedCount = levelLessons.filter(l => state.completedLessons.includes(l.id)).length;
+            const percent = levelLessons.length > 0 ? Math.round((completedCount / levelLessons.length) * 100) : 0;
+            return { total: levelLessons.length, completed: completedCount, percent };
+        }
+
+        function updateGlobalProgressUI() {
+            const total = LESSONS.length;
+            const completed = state.completedLessons.length;
+            const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+            document.getElementById('global-progress-text').textContent = `${completed} / ${total} leçons terminées`;
+            document.getElementById('global-progress-percent').textContent = `${percent}%`;
+            document.getElementById('global-progress-bar').style.width = `${percent}%`;
+        }
+
+        function renderHomeGrids() {
+            const primaireContainer = document.getElementById('home-primaire-grid');
+            const collegeContainer = document.getElementById('home-college-grid');
+
+            primaireContainer.innerHTML = LEVELS.filter(l => l.cycle === 'PRIMAIRE').map(l => createLevelCardHTML(l)).join('');
+            collegeContainer.innerHTML = LEVELS.filter(l => l.cycle === 'COLLEGE').map(l => createLevelCardHTML(l)).join('');
+        }
+
+        function createLevelCardHTML(level) {
+            const stats = getLevelStats(level.id);
+            const isPrimaire = level.cycle === 'PRIMAIRE';
+            const accentBg = level.badge ? 'bg-emerald-600 text-white' : (isPrimaire ? 'bg-amber-100 text-amber-800' : 'bg-royal-100 text-royal-800');
+            const borderHover = level.badge ? 'hover:border-emerald-400' : (isPrimaire ? 'hover:border-amber-400' : 'hover:border-royal-400');
+
+            return `
+                <div onclick="selectLevelAndGo('${level.id}')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200 ${borderHover} shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-3 py-1 rounded-xl font-extrabold text-xs ${accentBg}">${level.code}</span>
+                            ${level.badge ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><i class="fa-solid fa-star text-amber-400 mr-1"></i>${level.badge}</span>` : ''}
+                        </div>
+                        <h3 class="font-display font-extrabold text-lg text-slate-900 group-hover:text-royal-700 transition">${level.shortName}</h3>
+                        <p class="text-xs font-semibold text-slate-400 mb-2">${level.subtitle}</p>
+                        <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">${level.description}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 space-y-1.5">
+                        <div class="flex justify-between text-[11px] font-bold text-slate-500">
+                            <span>${stats.completed}/${stats.total} leçons</span>
+                            <span class="text-emerald-600">${stats.percent}%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 rounded-full transition-all" style="width: ${stats.percent}%"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterCycleLevels(cycle) {
+            state.selectedCycle = cycle;
+            document.querySelectorAll('.cycle-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-royal-800', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const active = document.getElementById(`cycle-btn-${cycle}`);
+            active.classList.add('bg-white', 'text-royal-800', 'shadow-sm');
+            active.classList.remove('text-slate-600');
+
+            // Ensure selected level belongs to filtered cycle
+            const visibleLevels = cycle === 'ALL' ? LEVELS : LEVELS.filter(l => l.cycle === cycle);
+            if (!visibleLevels.some(l => l.id === state.selectedLevel)) {
+                state.selectedLevel = visibleLevels[0].id;
+            }
+            renderLevelPills();
+            renderLevelBanner();
+            renderLessonsGrid();
+        }
+
+        function renderLevelPills() {
+            const container = document.getElementById('level-pills-container');
+            const filtered = state.selectedCycle === 'ALL' ? LEVELS : LEVELS.filter(l => l.cycle === state.selectedCycle);
+
+            container.innerHTML = filtered.map(l => {
+                const isSelected = l.id === state.selectedLevel;
+                const baseClasses = isSelected
+                    ? 'bg-royal-800 text-white shadow-md ring-2 ring-royal-300'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                return `
+                    <button onclick="changeActiveLevel('${l.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${baseClasses}">
+                        <span>${l.code}</span>
+                        <span class="hidden sm:inline opacity-80 font-medium">• ${l.shortName}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function changeActiveLevel(levelId) {
+            state.selectedLevel = levelId;
+            renderLevelPills();
+            renderLevelBanner();
+            renderLessonsGrid();
+        }
+
+        function renderLevelBanner() {
+            const level = LEVELS.find(l => l.id === state.selectedLevel);
+            const stats = getLevelStats(level.id);
+            const banner = document.getElementById('active-level-banner');
+
+            banner.innerHTML = `
+                <div class="space-y-1 max-w-2xl">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-lg text-xs font-extrabold ${level.cycle === 'PRIMAIRE' ? 'bg-amber-100 text-amber-800' : 'bg-royal-100 text-royal-800'}">
+                            ${level.cycle === 'PRIMAIRE' ? 'Cycle Primaire' : 'Cycle Collégial'}
+                        </span>
+                        <span class="text-xs font-bold text-slate-400">${level.code}</span>
+                    </div>
+                    <h3 class="font-display text-2xl font-extrabold text-slate-900">${level.shortName} — ${level.subtitle}</h3>
+                    <p class="text-sm text-slate-600">${level.description}</p>
+                </div>
+                <div class="w-full md:w-64 bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 shrink-0">
+                    <div class="flex justify-between text-xs font-bold">
+                        <span class="text-slate-600">Progression ${level.code}</span>
+                        <span class="text-emerald-600">${stats.completed}/${stats.total} (${stats.percent}%)</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${stats.percent}%"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterLessonCategory(category) {
+            state.selectedCategory = category;
+            document.querySelectorAll('.cat-filter-btn').forEach(btn => {
+                btn.classList.remove('bg-royal-800', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            });
+            const active = document.getElementById(`cat-btn-${category}`);
+            if (active) {
+                active.classList.add('bg-royal-800', 'text-white', 'shadow-sm');
+                active.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            }
+            renderLessonsGrid();
+        }
+
+        function renderLessonsGrid() {
+            const grid = document.getElementById('lessons-grid');
+            let filtered = LESSONS.filter(l => l.level === state.selectedLevel);
+            if (state.selectedCategory !== 'ALL') {
+                filtered = filtered.filter(l => l.category === state.selectedCategory);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-500">
+                        <i class="fa-solid fa-folder-open text-3xl text-slate-300 mb-2"></i>
+                        <p class="font-bold">Aucune leçon dans cette catégorie pour ce niveau.</p>
+                        <button onclick="filterLessonCategory('ALL')" class="mt-3 px-4 py-2 rounded-xl bg-royal-100 text-royal-800 text-xs font-bold">Voir toutes les leçons du niveau</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(lesson => {
+                const isDone = state.completedLessons.includes(lesson.id);
+                const catColors = {
+                    'Grammaire': 'bg-blue-50 text-blue-700 border-blue-200',
+                    'Conjugaison': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    'Orthographe': 'bg-purple-50 text-purple-700 border-purple-200',
+                    'Vocabulaire & Écrit': 'bg-amber-50 text-amber-700 border-amber-200'
+                };
+                const badgeStyle = catColors[lesson.category] || 'bg-slate-100 text-slate-700';
+
+                return `
+                    <div onclick="openLessonModal('${lesson.id}')" class="cursor-pointer bg-white rounded-2xl p-6 border ${isDone ? 'border-emerald-300 bg-emerald-50/10' : 'border-slate-200'} hover:border-royal-400 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeStyle}">${lesson.category}</span>
+                                ${isDone
+                                    ? '<span class="text-xs font-extrabold text-emerald-600 flex items-center gap-1"><i class="fa-solid fa-circle-check"></i> Terminée</span>'
+                                    : '<span class="text-xs font-semibold text-slate-400">À étudier</span>'}
+                            </div>
+                            <h4 class="font-display font-extrabold text-lg text-slate-900 group-hover:text-royal-700 transition leading-snug">${lesson.title}</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed"><strong class="text-slate-700">Objectif :</strong> ${lesson.objective}</p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-royal-700">
+                            <span>Ouvrir la fiche de cours</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 8. LESSON MODAL VIEWER & MINI-EXERCISE
+        // ==========================================
+        function openLessonModal(lessonId) {
+            const lesson = LESSONS.find(l => l.id === lessonId);
+            if (!lesson) return;
+
+            state.currentModalLessonId = lessonId;
+            document.getElementById('modal-lesson-level').textContent = lesson.level;
+            document.getElementById('modal-lesson-cat').textContent = lesson.category;
+
+            const body = document.getElementById('modal-lesson-body');
+            body.innerHTML = `
+                <div class="space-y-2">
+                    <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">${lesson.title}</h2>
+                    <div class="p-3.5 rounded-2xl bg-royal-50 border border-royal-100 text-sm text-royal-900 flex items-start gap-2.5">
+                        <i class="fa-solid fa-bullseye text-royal-600 mt-1"></i>
+                        <div><strong>Objectif de la leçon :</strong> ${lesson.objective}</div>
+                    </div>
+                </div>
+
+                <!-- Je retiens -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-emerald-800 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm"><i class="fa-solid fa-lightbulb"></i></span>
+                        Je retiens (Règle essentielle)
+                    </h3>
+                    <div class="p-5 rounded-2xl bg-white border-2 border-emerald-100 text-sm sm:text-base text-slate-700 leading-relaxed shadow-sm">
+                        ${lesson.rule}
+                    </div>
+                </div>
+
+                <!-- Exemples illustrés -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-slate-800 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-sm"><i class="fa-solid fa-quote-left"></i></span>
+                        Exemples illustrés
+                    </h3>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                        ${lesson.examples.map(ex => `
+                            <div class="flex items-start gap-2 text-sm text-slate-700">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1"></i>
+                                <span>${ex}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Mini-Exercice d'Application -->
+                <div class="space-y-3 pt-2">
+                    <h3 class="font-display font-extrabold text-lg text-royal-900 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-royal-100 text-royal-700 flex items-center justify-center text-sm"><i class="fa-solid fa-pen-to-square"></i></span>
+                        Mini-exercice d’application
+                    </h3>
+                    <div class="p-5 rounded-2xl bg-royal-50/60 border border-royal-200 space-y-4">
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">${lesson.exercise.question}</p>
+                        <div class="space-y-2" id="mini-ex-options">
+                            ${lesson.exercise.options.map((opt, idx) => `
+                                <label class="flex items-center gap-3 p-3 rounded-xl bg-white border border-slate-200 hover:border-royal-400 cursor-pointer transition">
+                                    <input type="radio" name="mini-ex-radio" value="${idx}" class="w-4 h-4 text-royal-600">
+                                    <span class="text-sm font-medium text-slate-800">${opt}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                        <button onclick="checkMiniExercise()" class="px-5 py-2.5 rounded-xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-xs sm:text-sm transition">
+                            Vérifier ma réponse
+                        </button>
+                        <div id="mini-ex-result" class="hidden p-3.5 rounded-xl text-sm font-medium"></div>
+                    </div>
+                </div>
+            `;
+
+            updateModalCompleteButton();
+            document.getElementById('lesson-modal').classList.remove('hidden');
+        }
+
+        function checkMiniExercise() {
+            const lesson = LESSONS.find(l => l.id === state.currentModalLessonId);
+            const selected = document.querySelector('input[name="mini-ex-radio"]:checked');
+            const resultBox = document.getElementById('mini-ex-result');
+
+            if (!selected) {
+                resultBox.className = 'p-3.5 rounded-xl text-sm font-bold bg-amber-100 text-amber-800 border border-amber-300';
+                resultBox.innerHTML = '<i class="fa-solid fa-circle-info mr-1"></i> Choisis d’abord une réponse avant de vérifier !';
+                resultBox.classList.remove('hidden');
+                return;
+            }
+
+            const chosenIdx = parseInt(selected.value, 10);
+            if (chosenIdx === lesson.exercise.correctIndex) {
+                resultBox.className = 'p-3.5 rounded-xl text-sm bg-emerald-100 text-emerald-900 border border-emerald-300';
+                resultBox.innerHTML = `<p class="font-extrabold text-emerald-700 mb-1"><i class="fa-solid fa-circle-check mr-1"></i> Bravo ! Bonne réponse.</p><p>${lesson.exercise.explanation}</p>`;
+                // Auto-mark lesson as completed on success
+                if (!state.completedLessons.includes(lesson.id)) {
+                    state.completedLessons.push(lesson.id);
+                    saveProgress();
+                    updateModalCompleteButton();
+                }
+            } else {
+                resultBox.className = 'p-3.5 rounded-xl text-sm bg-red-50 text-red-900 border border-red-200';
+                resultBox.innerHTML = `<p class="font-extrabold text-red-700 mb-1"><i class="fa-solid fa-circle-xmark mr-1"></i> Ce n’est pas tout à fait ça.</p><p>${lesson.exercise.explanation}</p>`;
+            }
+            resultBox.classList.remove('hidden');
+        }
+
+        function updateModalCompleteButton() {
+            const isDone = state.completedLessons.includes(state.currentModalLessonId);
+            const btn = document.getElementById('modal-complete-btn');
+            if (isDone) {
+                btn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 bg-emerald-100 text-emerald-800 border border-emerald-300';
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Leçon terminée (Validée)';
+            } else {
+                btn.className = 'px-5 py-2.5 rounded-xl font-bold text-sm transition flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm';
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Marquer comme terminée';
+            }
+        }
+
+        function toggleLessonCompletedFromModal() {
+            const id = state.currentModalLessonId;
+            if (!id) return;
+            if (state.completedLessons.includes(id)) {
+                state.completedLessons = state.completedLessons.filter(item => item !== id);
+            } else {
+                state.completedLessons.push(id);
+            }
+            saveProgress();
+            updateModalCompleteButton();
+        }
+
+        function closeLessonModal() {
+            document.getElementById('lesson-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 9. EXAMS & CONTROLS SECTION & MODAL
+        // ==========================================
+        function renderExamsList() {
+            const levelFilter = document.getElementById('exam-level-filter').value;
+            const typeFilter = document.getElementById('exam-type-filter').value;
+            const grid = document.getElementById('exams-grid');
+
+            let filtered = EXAMS;
+            if (levelFilter === 'PRIMAIRE' || levelFilter === 'COLLEGE') {
+                filtered = filtered.filter(e => e.cycle === levelFilter);
+            } else if (levelFilter !== 'ALL') {
+                filtered = filtered.filter(e => e.level === levelFilter);
+            }
+
+            if (typeFilter !== 'ALL') {
+                filtered = filtered.filter(e => e.type === typeFilter);
+            }
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-8 text-center border border-slate-200 text-slate-500">
+                        <p class="font-bold">Aucune épreuve ne correspond à ce filtre.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(exam => {
+                const isNormalise = exam.type === 'Examen Normalisé';
+                return `
+                    <div class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-royal-400 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-5">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-xl text-xs font-extrabold ${isNormalise ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                                    ${exam.type}
+                                </span>
+                                <span class="px-3 py-1 rounded-xl text-xs font-extrabold bg-royal-900 text-white">${exam.level}</span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 leading-snug">${exam.title}</h3>
+                            <p class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-bookmark text-royal-600 mr-1"></i> Thème : ${exam.theme}</p>
+                            <div class="flex flex-wrap gap-4 text-xs text-slate-500 pt-1">
+                                <span><i class="fa-regular fa-clock mr-1"></i> Durée : <strong>${exam.duration}</strong></span>
+                                <span><i class="fa-solid fa-scale-balanced mr-1"></i> Barème : <strong>${exam.totalPoints}</strong></span>
+                            </div>
+                        </div>
+                        <button onclick="openExamModal('${exam.id}')" class="w-full py-3 rounded-2xl bg-royal-700 hover:bg-royal-800 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-lines"></i> Ouvrir le Sujet & le Corrigé
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openExamModal(examId) {
+            const exam = EXAMS.find(e => e.id === examId);
+            if (!exam) return;
+
+            state.currentModalExamId = examId;
+            state.examCorrectionVisible = false;
+
+            document.getElementById('modal-exam-badge').textContent = `${exam.level} • ${exam.type}`;
+            document.getElementById('modal-exam-header-title').textContent = exam.title;
+
+            const toggleBtn = document.getElementById('toggle-correction-btn');
+            toggleBtn.innerHTML = '<i class="fa-solid fa-eye"></i> Afficher le Corrigé Complet';
+            toggleBtn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2';
+
+            const body = document.getElementById('modal-exam-body');
+            body.innerHTML = `
+                <!-- Official Exam Banner -->
+                <div class="border-2 border-slate-800 rounded-2xl p-4 sm:p-5 bg-slate-50 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Royaume du Maroc • Ministère de l'Éducation Nationale</p>
+                        <h2 class="font-display font-extrabold text-xl text-slate-900 mt-0.5">${exam.title}</h2>
+                    </div>
+                    <div class="text-xs font-bold text-slate-700 bg-white px-3.5 py-2 rounded-xl border border-slate-200">
+                        <div>Durée : ${exam.duration}</div>
+                        <div>Note : ${exam.totalPoints}</div>
+                    </div>
+                </div>
+
+                <!-- Texte de support -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-royal-900 border-b border-slate-200 pb-1">I. Texte de support : « ${exam.textTitle} »</h3>
+                    <div class="p-5 rounded-2xl bg-amber-50/40 border border-amber-200/80 text-slate-800 text-sm sm:text-base leading-relaxed font-serif">
+                        ${exam.textBody}
+                    </div>
+                </div>
+
+                <!-- Compréhension -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-royal-900 border-b border-slate-200 pb-1">II. Compréhension de l'écrit</h3>
+                    <ul class="space-y-2 text-sm text-slate-800 pl-1">
+                        ${exam.comprehension.map(q => `<li class="p-2.5 rounded-xl bg-slate-50">${q}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <!-- Langue -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-royal-900 border-b border-slate-200 pb-1">III. Activités réflexives sur la langue</h3>
+                    <ul class="space-y-2 text-sm text-slate-800 pl-1">
+                        ${exam.langue.map(q => `<li class="p-3 rounded-xl bg-slate-50 leading-relaxed">${q}</li>`).join('')}
+                    </ul>
+                </div>
+
+                <!-- Production Écrite -->
+                <div class="space-y-2">
+                    <h3 class="font-display font-extrabold text-lg text-royal-900 border-b border-slate-200 pb-1">IV. Production écrite</h3>
+                    <div class="p-4 rounded-2xl bg-royal-50 border border-royal-200 space-y-2 text-sm">
+                        <p class="font-bold text-slate-900">${exam.production.prompt}</p>
+                        <p class="text-xs text-royal-800"><i class="fa-solid fa-circle-info mr-1"></i> <strong>Conseils :</strong> ${exam.production.tips}</p>
+                    </div>
+                </div>
+
+                <!-- CORRIGÉ COMPLET (Hidden by default) -->
+                <div id="exam-correction-section" class="hidden pt-4 border-t-4 border-emerald-500 space-y-4">
+                    <div class="flex items-center gap-2 text-emerald-700">
+                        <i class="fa-solid fa-circle-check text-2xl"></i>
+                        <h3 class="font-display font-extrabold text-xl">Corrigé Détaillé & Éléments de Réponse</h3>
+                    </div>
+
+                    <div class="space-y-3 text-sm">
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+                            <h4 class="font-extrabold text-emerald-900">1. Corrigé Compréhension :</h4>
+                            ${exam.correction.comprehension.map(c => `<p class="text-slate-800">${c}</p>`).join('')}
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-1.5">
+                            <h4 class="font-extrabold text-emerald-900">2. Corrigé Langue :</h4>
+                            ${exam.correction.langue.map(c => `<p class="text-slate-800">${c}</p>`).join('')}
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <h4 class="font-extrabold text-emerald-900">3. Exemple de Production Écrite Rédigée :</h4>
+                            ${exam.correction.productionModel}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('exam-modal').classList.remove('hidden');
+        }
+
+        function toggleExamCorrection() {
+            state.examCorrectionVisible = !state.examCorrectionVisible;
+            const section = document.getElementById('exam-correction-section');
+            const btn = document.getElementById('toggle-correction-btn');
+
+            if (state.examCorrectionVisible) {
+                section.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash"></i> Masquer le Corrigé';
+                btn.className = 'px-5 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition flex items-center gap-2';
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                section.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye"></i> Afficher le Corrigé Complet';
+                btn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition flex items-center gap-2';
+            }
+        }
+
+        function closeExamModal() {
+            document.getElementById('exam-modal').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 10. INTERACTIVE QUIZ ENGINE (/20)
+        // ==========================================
+        function startQuiz(levelGroup) {
+            state.quiz.level = levelGroup;
+            // Shuffle questions and pick 10
+            const pool = [...QUIZ_BANK[levelGroup]];
+            pool.sort(() => Math.random() - 0.5);
+            state.quiz.questions = pool.slice(0, 10);
+            state.quiz.currentIndex = 0;
+            state.quiz.score = 0;
+            state.quiz.answered = false;
+
+            document.getElementById('quiz-setup-card').classList.add('hidden');
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            document.getElementById('quiz-active-card').classList.remove('hidden');
+
+            document.getElementById('quiz-level-badge').textContent = levelGroup === 'PRIMAIRE' ? 'Cycle Primaire (1AEP - 6AEP)' : 'Cycle Collège (1AC - 3AC)';
+            renderCurrentQuizQuestion();
+        }
+
+        function renderCurrentQuizQuestion() {
+            const qIndex = state.quiz.currentIndex;
+            const qObj = state.quiz.questions[qIndex];
+            state.quiz.answered = false;
+
+            document.getElementById('quiz-q-num').textContent = qIndex + 1;
+            document.getElementById('quiz-current-score').textContent = state.quiz.score;
+            document.getElementById('quiz-progress-bar').style.width = `${((qIndex + 1) / 10) * 100}%`;
+
+            document.getElementById('quiz-q-category').textContent = qObj.category;
+            document.getElementById('quiz-q-text').innerHTML = qObj.question;
+
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = qObj.options.map((opt, idx) => `
+                <button onclick="selectQuizAnswer(${idx})" id="quiz-opt-btn-${idx}" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-royal-500 hover:bg-royal-50/40 font-semibold text-slate-800 transition flex items-center justify-between">
+                    <span>${opt}</span>
+                    <span class="quiz-opt-icon"></span>
+                </button>
+            `).join('');
+
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function selectQuizAnswer(selectedIdx) {
+            if (state.quiz.answered) return;
+            state.quiz.answered = true;
+
+            const qObj = state.quiz.questions[state.quiz.currentIndex];
+            const isCorrect = selectedIdx === qObj.correctIndex;
+
+            if (isCorrect) {
+                state.quiz.score += 2;
+                document.getElementById('quiz-current-score').textContent = state.quiz.score;
+            }
+
+            // Style options
+            qObj.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-btn-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:border-royal-500', 'hover:bg-royal-50/40');
+
+                if (idx === qObj.correctIndex) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    btn.querySelector('.quiz-opt-icon').innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-slate-200');
+                    btn.classList.add('border-red-400', 'bg-red-50', 'text-red-900');
+                    btn.querySelector('.quiz-opt-icon').innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500 text-lg"></i>';
+                }
+            });
+
+            // Show feedback
+            const fbBox = document.getElementById('quiz-feedback-box');
+            const fbTitle = document.getElementById('quiz-feedback-title');
+            const fbExp = document.getElementById('quiz-feedback-explanation');
+
+            if (isCorrect) {
+                fbBox.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50 text-sm space-y-1';
+                fbTitle.className = 'font-extrabold text-emerald-700';
+                fbTitle.innerHTML = '<i class="fa-solid fa-star mr-1"></i> Exact ! +2 points';
+            } else {
+                fbBox.className = 'rounded-2xl p-4 border border-red-200 bg-red-50 text-sm space-y-1';
+                fbTitle.className = 'font-extrabold text-red-700';
+                fbTitle.innerHTML = '<i class="fa-solid fa-circle-exclamation mr-1"></i> Oups, mauvaise réponse';
+            }
+            fbExp.textContent = qObj.explanation;
+            fbBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.innerHTML = state.quiz.currentIndex === 9
+                ? 'Voir ma note finale <i class="fa-solid fa-trophy"></i>'
+                : 'Question suivante <i class="fa-solid fa-arrow-right"></i>';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (state.quiz.currentIndex < 9) {
+                state.quiz.currentIndex++;
+                renderCurrentQuizQuestion();
+            } else {
+                showQuizFinalResults();
+            }
+        }
+
+        function showQuizFinalResults() {
+            document.getElementById('quiz-active-card').classList.add('hidden');
+            document.getElementById('quiz-result-card').classList.remove('hidden');
+
+            const finalScore = state.quiz.score;
+            document.getElementById('quiz-final-score').textContent = finalScore;
+
+            const mentionBadge = document.getElementById('quiz-mention-badge');
+            const msg = document.getElementById('quiz-result-message');
+
+            if (finalScore >= 16) {
+                mentionBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-emerald-100 text-emerald-800';
+                mentionBadge.textContent = 'Mention Très Bien ! Excellent travail';
+                msg.textContent = 'Bravo ! Tu maîtrises parfaitement les règles de français de ce cycle. Continue sur cette lancée !';
+            } else if (finalScore >= 12) {
+                mentionBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-royal-100 text-royal-800';
+                mentionBadge.textContent = 'Mention Assez Bien / Bien';
+                msg.textContent = 'Bon résultat ! Révise encore quelques leçons pour atteindre le 20/20.';
+            } else {
+                mentionBadge.className = 'inline-block px-4 py-1.5 rounded-full text-sm font-extrabold bg-amber-100 text-amber-800';
+                mentionBadge.textContent = 'Encourageant — À renforcer';
+                msg.textContent = 'Ne te décourage pas ! Parcours les fiches de cours dans l’onglet « Niveaux & Leçons » puis retente le quiz.';
+            }
+        }
+
+        function resetQuizToSetup() {
+            document.getElementById('quiz-result-card').classList.add('hidden');
+            document.getElementById('quiz-active-card').classList.add('hidden');
+            document.getElementById('quiz-setup-card').classList.remove('hidden');
+        }
+
+        // ==========================================
+        // 11. INITIALIZATION ON PAGE LOAD
+        // ==========================================
+        window.onload = function() {
+            updateGlobalProgressUI();
+            renderHomeGrids();
+            renderLevelPills();
+            renderLevelBanner();
+            renderLessonsGrid();
+            renderExamsList();
+        };
+    </script>
+</body>
+</html>
